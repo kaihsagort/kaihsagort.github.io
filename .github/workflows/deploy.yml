@@ -1,4 +1,4 @@
-name: Deploy Quarto Staging
+name: Deploy Quarto Site
 
 on:
   workflow_dispatch:
@@ -6,7 +6,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -23,12 +23,22 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Bootstrap posts/ folder once (skips automatically after first save)
+        run: |
+          if [ ! -d "posts" ] && [ -f "convert.py" ]; then
+            python3 convert.py
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@https://github.com"
+            git add posts/ index.qmd
+            git commit -m "Save converted posts/ folder permanently [skip ci]"
+            git push origin main
+          fi
 
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
-
-      - name: Convert Blogger feed
-        run: python3 convert.py
 
       - name: Render site
         run: quarto render
