@@ -1,0 +1,26 @@
+---
+title: "Lower Management"
+date: "2026-11-30"
+---
+
+
+
+My philosophical-mathematical treatise is complete, and is very short, at around 8200-8550 words (this web PDF is 45 pages, while the print master PDF is 50 pages); there is definitely, certainly errata.<br /><br />I think it should be good and/or accurate, I hope. I feel a bit insecure about it being like only 46 pages of actual content; Wittgenstein's <i>Tractatus</i> was only around 70 pages, but I'm no Wittgenstein, am I?
+
+
+
+
+Continental (kind of deontological, as much as I hate to say) philosophy of mathematics (of foundations of mathematics, particularly category theory and homotopy type theory) as a means to develop a critical theory of dogmatism and the death of nuance regarding modern discourse, amidst online and real conversation and debate (especially about mathematics, AI, and politics), <i>both within and meta</i> (I think).
+
+
+
+
+I've been thinking about moving this blog to GitHub, not really sure though.
+
+
+
+<div style="margin: 1.5em 0px; text-align: center;">
+  <a href="https://raw.githubusercontent.com/kaihsagort/lowermanagement/main/Lower_Management-21.pdf" rel="noopener noreferrer" target="_blank">
+    <img alt="Lower Management by powercomponents cover" src="https://raw.githubusercontent.com/kaihsagort/lowermanagement/11ba2f6ca9c222ea4f93f1b6aa6958066b7a0e33/Screenshot%202026-11-30%20at%2005-51-46%20Lower%20Management%20-%20Lower_Management-20.pdf.png" style="border: 1px solid rgb(208, 208, 208); box-shadow: rgba(0, 0, 0, 0.08) 0px 4px 12px; height: auto; max-width: 100%; width: 420px;" />
+  </a>
+</div>

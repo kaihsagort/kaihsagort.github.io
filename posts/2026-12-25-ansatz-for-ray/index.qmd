@@ -1,0 +1,374 @@
+---
+title: "Ansatz for Ray"
+date: "2026-12-25"
+---
+
+
+
+<i>This was&nbsp;</i><i>originally </i><i>constructed on 14 December 2026 for my friend Ray.</i>
+
+
+
+<u>Ansatz for Ray</u>
+
+
+
+
+
+Let $E = \{\text{everything}\}$, $R \subset E = \{\text{relaxing, easy things}\}$, and $G \subset E = \{\text{things that feel good}\}$; then:
+
+
+
+
+
+
+
+$$
+\begin{aligned}
+\text{Molly} &: E \to G \\
+\text{SSRIs} &: E \to R, \text{ so} \\
+\text{Molly} \circ \text{SSRIs} &: R \to G
+\end{aligned}
+$$
+
+
+
+
+
+
+
+
+
+$$
+\begin{array}{ccc}
+E & \xrightarrow{\hspace{1em} \text{Molly} \hspace{1em}} & G \\
+& {\scriptstyle \text{SSRIs}}\;{\Large \searrow} & \Big\uparrow \\
+& & R
+\end{array}
+$$
+
+
+
+
+
+
+
+<u>Presheaf restriction?</u> (Ansatz)
+
+
+
+
+
+Let $O(E)$ be the category of open sets of $E$.
+
+
+
+
+
+Let $R, G \in O(E)$, with $G \subset R$. $F$ assigns a map $F(R) \to F(G) \in \mathbb{C}$ (recall that $F : O(E)^{\text{op}} \to \mathbb{C}$ is a data assignment tool and morphisms in $O(E)$ are inclusion maps, so it is a poset, or partially ordered set), called $\text{res}_{G,\,R}$.
+
+
+
+
+
+So $\text{res}_{R,\,G} : F(R) \to F(G)$ is the map in $\mathbb{C}$. We also (may) simply denote the mapping $s|_G$ where $s \in F(R)$ is a section.
+
+
+
+
+
+But does this work? Explicitly, is $E$ a topological space? are $R$ and $G$ then open sets? (the rest follows from this).
+
+
+
+
+
+Is $E$ a topological space? Well, we have defined $E$ to indeed be the set of everything, specifically, the set (collection) of all experiences/activities/actions (at least physically possible). ($E$ is posited to be infinite.)
+
+
+
+
+
+The axioms/components of a topological space, we may denote $E$ are:
+
+
+
+<ul>
+  <li>$E = (E, \tau)$
+    <ul>
+      <li>$\tau \subset 2^E$
+        <ul>
+          <li>$E, \emptyset \in \tau$</li>
+          <li>$\tau$ is closed under finite intersections</li>
+          <li>$\tau$ is closed under arbitrary unions</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+
+
+It should be comfortable to say that the subsets of $E$ are collections of actions/experiences, or "grouped experiences," where $\emptyset$ is doing/experiencing nothing and $E$ is experiencing everything. But are these subsets closed under finite intersections?
+
+
+
+
+
+Well, doing a set of actions or experiencing a set of experiences in combination with any other collection of experiences is entirely (theoretically) permissible. Union discretion is also permissible.
+
+
+
+
+
+So, we have determined that $E$ is a topological space. Thus, our previous presheaf restriction ansatz holds suit. But what is it really saying?
+
+
+
+
+
+We have that $O(E)$, the category of open sets of $E$, is the "category of grouped experiences" (a grouped experience being a collection of at least one experience); however, to be most general, including doing nothing/experiencing nothing, we should discuss this object as the "category of experiences," including experiencing nothing w/ grouped experiences. But what are the arrows?
+
+
+
+
+
+Let us discuss some important subsets of $E$: namely, $R \subset E$ and $G \subset E$, the set of relaxing, easy experiences and the set of feel-good experiences, respectively. There are special arrows, or arrows worth mentioning at least, from $E$ to these subsets: we denote $E \to G$ as $\text{Molly}$ and $E \to R$ as $\text{SSRIs}$. If we want to map $R$ to $G$, we invoke an extension, $R \to G$, unfortunately (?) denoted "$\text{Molly} \circ \text{SSRIs}$," but this name is indeed apt and useful. Particularly, taking molly after SSRIs reduce the effect of molly standalone, and specifically makes relaxing, easy experiences feel good (I do not believe this notation is commutative, that is, that $\text{SSRIs} \circ \text{Molly}$ is well-defined).
+
+
+
+
+
+Furthermore, given that $R, G \in O(E)$ with $G \subset R$, there exists a map assigned by $F$ (a presheaf) denoted $\text{res}_{R,\,G} : F(R) \to F(G) \in \mathbb{C}$. Recall that a presheaf $F : O(E)^{\text{op}} \to \mathbb{C}$ is a data assignment tool and that morphisms in $O(E)$ are inclusion maps, making $O(E)$ a poset. If we have a section $s \in F(R)$, then we may simply write $s|_G$ instead "$\text{res}_{R,\,G}$" or its full version as before. But what is a section in this context?
+
+
+
+
+
+In general, a section $s \in F(R)$ is an element of the set of sections of $F$ over $R$ (of course, this is unsatisfactory, but we will elaborate deeper).
+
+
+
+
+
+We define the germ at $x$, denoted $s_x$, to be the equivalence class defined by the equivalence relation $s|_W = t|_W$ for an existing $W \subseteq U \cap V$, given $s \in F(U)$ and $t \in F(V)$. The germ at $x$, where $x \in X$ for some $X$, is the behavior of a sheaf at a particular point $x$ ($\{x\}$ is not necessarily an open set). The stalk at $x$, denoted $F_x$, is the collection (totality) of all possible germs at $x$. If the sheaf is a ring, the stalk is a ring; if the sheaf is a(n) $(-)$, the stalk is a $(-)$.
+
+
+
+
+
+In a certain way, a germ is the localized version of a section at a point, while a stalk, a totality of all those possible germs, is the localized version of a sheaf at that point, or, equivalently, the localized version of all localized sections at that point, which is what a germ is. (Let "local'n" stand for "localization".)
+
+
+
+
+
+
+
+$$
+\begin{array}{ccc}
+\text{Sheaf} & \xrightarrow{\hspace{2.5em}} & \text{Section} \\
+\llap{\scriptstyle \text{local'n}\;}\Big\downarrow & \phantom{\text{xxxxxx}} & \Big\downarrow\rlap{\scriptstyle \;\text{local'n}} \\
+\text{Stalk} & \xrightarrow{\hspace{2.5em}} & \text{Germ}
+\end{array}
+$$
+
+
+
+
+
+
+
+Then, technically (the best kind of correct), a section $s \in F(U)$, over an open set $U$, is a collection of the germs, from the stalks, at every point $x \in U$ (given $F$ exists over $U \subseteq X$), for some $U, X$, and $x \in X$.
+
+
+
+
+
+(This should've been said before, but a sheaf is a presheaf such that it satisfies uniqueness of sections and that global sections may exist from gluing together local sections. Explicitly, given $\{U_i\}_{i \;\in\; I}$ an open cover of $U \subseteq X$ (i.e., $U = \bigcup_{i \;\in\; I} U_i$), $F$ is a sheaf if it satisfies the following:
+
+
+
+
+
+
+Uniqueness : if $s, t \in F(U)$ and $s|_{U_i} = t|_{U_i}$ for all $i \in I$, then $s = t$;<br />
+Existence : if $s_i \in F(U_i)$ for all $i \in I$ and $s_i|_{U_i \:\cap\: U_j} = s_j|_{U_i \:\cap\: U_j}$ for all $i, j \in I$, then there exists an $s \in F(U)$ such that $s|_{U_i} = s_i$ for all $i \in I$.)
+
+
+
+
+
+
+Also, interestingly, because a sheaf satisfies these properties/axioms, a section over an open set, denoted $s \in F(U)$ is simply, easily identifiable with a compatible collection of its stalks' germs. That is, if we know the germ $s_x$ at every $x \in U$, then we surely know the entire section $s$; after all, a section <u>is</u> the collection of all germs (at all $x \in U$), by way of stalks. We realize this by dispatching a disjoint union of all stalks across $X$, denoted
+
+
+
+
+
+
+
+$$
+\bigsqcup_{x \;\in\; X} F_x.
+$$
+
+
+
+
+
+
+
+So, a section $s \in F(U)$ is simply a continuous choice (a la the axiom of choice $\mathsf{AC}$; hence the coproduct) of a germ from each stalk, as we go across $U$, explicitly: $s \equiv (s_x)_{x \;\in\; U}$.
+
+
+
+
+
+Let us now take everything that we've went over (as much as possible) to our world of SSRIs, molly, and experiences.
+
+
+
+
+
+Let $e \in E$ be an (any) experience. Let $r \in R \subset E$ be a relaxing, easy experience and $g \in G \subset E$ be some feel-good experience.
+
+
+
+
+
+Let $s \in F(R)$ and $t \in F(G)$ be sections.
+
+
+
+
+
+But $s \equiv (s_r)_{r \;\in\; R}$ and $t \equiv (t_g)_{g \;\in\; G}$. But $s = t = e$.
+
+
+
+<ol>
+  <li>$s \equiv (s_r)_{r \;\in\; R} \equiv (s_e)_{e \;\in\; R}$; $s_e$ is the equivalence class defined by the equivalence relation $s|_N = t|_N$ for some existing $N \subseteq R \cap G$. Thus, $s \in F(R)$ is the collection of equivalence classes $(s_e)$ for $e \in R$; this is the collection of germs at every $e \in R$, or equivalently, a choice from every stalk $F_e$, since a stalk is the collection of all possible germs at a point $e \in R$.</li>
+  <li>$t \equiv (t_g)_{g \;\in\; G} \equiv (t_e)_{e \;\in\; G}$; this is the exact same as (1.) with the obvious differences.</li>
+</ol>
+
+
+
+A point is a experience. A subset of $E$ is a totality (set) of experiences (perhaps with some property). A sheaf of experiences (perhaps, an "experiential sheaf"), denoted $\mathcal{E} : O(E)^{\text{op}} \to \mathbb{C}$, with $\text{res}_{R,\,G} : \mathcal{E}(R) \to \mathcal{E}(G)$ maps (open) sets of experiences to totalities of experiences, where what the type of totality depends on the target category of the sheaf, more particularly, its nature. Explicitly, instead of $\mathcal{E} : O(E)^{\text{op}} \to \mathbb{C}$, we may write/discuss $\mathcal{E} : O(E)^{\text{op}} \to \mathbf{Set}$ where open sets of experiences in $O(E)$ are mapped their corresponding sets of experiences in $\mathbf{Set}$ (the category of sets); if $\mathbb{C} = \mathbf{Ab}$ (the category of Abelian groups), then open sets of experiences are mapped to their corresponding abelian groups of experiences, and if $\mathbb{C} = \mathbf{Ring}$, then open sets of experiences are mapped to their corresponding rings of experiences in $\mathbf{Ring}$.
+
+
+
+
+
+Recall that groups, abelian groups, rings, topological spaces, and other totalities are (simply) just sets with some extra structure; this "extra structure" corresponds to the particular [equational] axioms of the particular totality that act on the free variable. This brings us up questions and topics regarding Lawvere theories, equational theories, model theory, and formal theories, which I do not, as of the time of writing this, intend to get into necessarily. The short and sweet point here is essentially that these (or those) kinds of totalities are set-based, based on the notion of a set, so to speak.
+
+
+
+
+
+That being said, given general $G \subset R$ in $O(E)$, $\mathcal{E}$ maps this inclusion map of experiences (where $A \subset B$ means $A$-like experiences are $B$-like experiences; recall possible world accessibility preorders à la Lewis' Counterfactuals) to a contravariant restriction map of experiences, corresponding to the same source and target, albeit reversed/switched, as the inclusion map back in $O(E)$. In $\mathbb{C}$, $\mathcal{E}(R) \to \mathcal{E}(G)$ means that the activity of $R$ (i.e., in this case, experiences) are restrictable to the activity/experiences of $G$ (accessible by restriction?).
+
+
+
+
+
+Beautifully, almost euphorically, one may realize that what's going on in $O(E)$ is the "same" as what's going on in $\mathbb{C}$ (up to direction, at least for the most part). They are telling the same story, or, perhaps, the two substories of the same story, respectively. Explicitly, $O(E)$ is sharing us the story that $G$-like experiences are a subset of $R$-like experiences, while $\mathbb{C}$ is telling us the tale that $R$-like experiences can be restricted (specifically) down to $G$-like experiences (perhaps, canonically?). Together, their connection realized by the sheaf $\mathcal{E}$, $O(E)$ and $\mathbb{C}$ bare the fable of the relationship of any two old open sets of experiences; whether this moral is a principle or a byword is up for their internal debate, I suppose.
+
+
+
+
+
+Realize that $\mathcal{E} : e \in G \to s \in \mathcal{E}(G)$ (and that $\mathcal{E} : e \in R \to t \in \mathcal{E}(R)$). Realize that, perhaps crucially, that this is "a sheaf at a point $e$" and that it maps a point $e$ to its corresponding section (or rather that, if $e$ is a point, $\mathcal{E}$ maps $e$ to the very section that would contain the germ at that point $e$ if $\mathcal{E}$ decided to perform on it [$e$]). Since a stalk is the totality of all germs at a point $e$, this mapping implicitly picks out one germ, out of one stalk over $e$, and gives the corresponding section that would contain that germ, explicitly. In general, for any/all $e$, $\mathcal{E}$ maps $e$ to the section that contains all germs (by way of the stalks) at $e$, for all $e$; previously, we called $\mathcal{E}$ a "data assignment tool" with some vagueness, but explicitly, the specific data assignment at play here is the assignment of a point to its section in a sheaf, where, after assignment, we study it. How we choose to study it depends on, in an "it all comes back around to..." kind of way, the specific nature of $\mathbb{C}$; be it $\mathbf{Set}$, $\mathbf{Ab}$, $\mathbf{Ring}$, or whatever else, the information (data) we get and study, as we can see, depends on how we construct the sheaf; the topological space, and its open set poset category (thin category), are somewhat "fixed," for as $\mathbb{C}$ depends on us, $E$, and what it means, depends on $\mathbb{C}$.
+
+
+
+
+
+"One of the main tenets of geometry is that a space is understood by functions that exist on it. Furthermore, whether we're dealing with smooth manifolds, algebraic varieties, or within any other context, a function will evaluate to a number (be it real, complex, or perhaps neither). Because these numbers can be added and multiplied, and these functions are, in effect, just these numbers, these functions may likewise be added and multiplied. This leads to the notion of a ring of functions, in which functions may indeed be added and multiplied pointwise (i.e., $x$-wise), along with the classic properties of commutativity and an identity element. All in all, to study geometry, the sheaf assigned to an open set $U \subseteq X$ must not be a mere set, but, as noted above, a commutative ring with identity. This restricts our previously arbitrary choice of category of $\mathbb{C}$ to the category of rings $\mathbf{Ring}$."
+
+
+
+
+
+The space of experiences is understood by the functions that exist on it. (Think of the Yoneda lemma.) An experience is understood when it is sent, via some function, to another space; we understand what it is when, precisely, we understand what it does. Because Because a space is understood by the functions that exist on it (from it), we may simply just map the space (points and open sets included) to the space of functions on the space. Restricting downward conceptually, a sheaf maps open sets to totalities of functions (or, in general, sections) on those very open sets where if $x \in U$, then for $s \in F(U)$, $x$ is in the domain of $s$, that being $U$ ($U = \text{dom } s$) since $x$ was in $U$, originally, in the first place. (Functions on the space are sections.)
+
+
+
+
+
+Within this perspective, a point within an open set is an experience that satisfies the property of that open set, while a section is a function that may take that open set as a domain, wherein we may restrict that section down any particular point (or behavior at that point) by way of limiting neighbourhoods. A function between open sets that maps experiences to experiences (e.g., $f : R \to G$) will become a section within the sheaf over the domain of said function.
+
+
+
+
+
+In specific, this kind of sheaf, one that sends regions/open sets to functions on them, is called, aptly, a sheaf of functions (e.g., continuous functions $C(U, \mathbb{R})$ or smooth functions $C^{\infty}(U)$). A function on $U$, in the style in $\mathsf{LEM}$, is either a function belonging to $F(U)$, because it satisfies the sheaf condition, like continuity or smoothness, in this case, or it doesn't belong to $F(U)$.
+
+
+
+
+
+Thus, we have that:
+
+
+
+<ul>
+  <li>$\text{SSRIs} \in \mathcal{E}(E)$ and $\text{Molly} \in \mathcal{E}(E)$, while</li>
+  <li>$\text{Molly} \circ \text{SSRIs} \in \mathcal{E}(R)$ (extension of $\text{SSRIs}$)</li>
+</ul>
+
+
+
+And because $G \subset R$ in $O(E)$, we have that $\text{res}_{R,\,G} : \mathcal{E}(R) \to \mathcal{E}(G)$ in $\mathbb{C}$.
+
+
+
+
+
+The purpose is to understand. The slogan of sheaf theory is this; this is the whole of the matter: "What is local, conditionally, can be made global; what is global, unconditionally, can be made local."
+
+
+
+
+
+Even Warren Buffett (R.I.P.) had something to say of this idea: "It takes 20 years to build a reputation and five minutes to ruin it."
+
+
+
+<hr style="border-color: currentcolor; border-image: none; border-style: solid none none; border-top: 2px solid currentColor; border-width: 2px medium medium; border: medium; margin: 2em 0px;" />
+
+<h3>Errata and notes</h3>
+
+
+
+The above is transcribed verbatim from the original handwritten sheets (save for scribble corrections). Much of this is written from an intuitive or philosophical angle and off the top of my head rather than as a strict formalization, though that isn't an excuse for the actual slips in notation and definitions; those, along with a few clarifications, are collected below.
+
+
+
+<h3>Mathematical errata:</h3>
+<ul>
+  <li>At the start, I wrote $\text{Molly} : E \to G$ and $\text{SSRIs} : E \to R$, and then typed their composite as $\text{Molly} \circ \text{SSRIs} : R \to G$. Strictly speaking, those domains and codomains do not compose that way; the arrow $R \to G$ making the triangle commute would be a factorization (or a restriction of $\text{Molly}$ along $R \subset E$), whereas a literal composite $\text{Molly} \circ \text{SSRIs}$ would still have domain $E$ (and require $\text{Molly}$ to be defined on $R$).</li>
+  <li>On the first page, I called the restriction map $F(R) \to F(G)$ "$\text{res}_{G,\,R}$" and immediately switched to "$\text{res}_{R,\,G}$" in the next line (which is what I kept using for the rest of the sheets).</li>
+  <li>In $O(E)$, the morphisms are strictly inclusion maps $U \hookrightarrow V$ (making $O(E)$ a thin category/poset). Treating $\text{Molly} : E \to G$ and $\text{SSRIs} : E \to R$ as arrows inside $O(E)$ runs backwards against the inclusions $G \hookrightarrow E$ and $R \hookrightarrow E$; those maps live in $\mathbf{Set}$ (or later as sections of $\mathcal{E}$), not as arrows in $O(E)$.</li>
+  <li>When defining the germ $s_x$, the equivalence relation needs an <i>open neighborhood</i> $W \subseteq U \cap V$ <i>containing</i> $x$ ($x \in W$) such that $s|_W = t|_W$, not just any $W \subseteq U \cap V$ (otherwise taking $W = \emptyset$ would trivially identify every section). The same goes later when I wrote $N \subseteq R \cap G$ without requiring $e \in N$ to be open.</li>
+  <li>Writing $\mathcal{E} : e \in G \to s \in \mathcal{E}(G)$ treats the sheaf $\mathcal{E}$ as mapping points directly to sections; formally, a sheaf $\mathcal{E} : O(E)^{\text{op}} \to \mathbb{C}$ maps <i>open sets</i> to objects of sections, and going from a section $s \in \mathcal{E}(G)$ to a point $e \in G$ produces its germ $s_e \in \mathcal{E}_e$ in the stalk.</li>
+  <li>Near the end, saying a function belongs to $F(U)$ "because it satisfies the sheaf condition, like continuity or smoothness" mixes up two things: continuity and smoothness are <i>local properties</i> (which is why continuous or smooth functions form a sheaf), whereas the sheaf condition itself is the uniqueness and gluing axiom for the presheaf as a whole.</li>
+</ul>
+
+<h3>Notes and clarifications:</h3>
+<ul>
+  <li>On writing "$s = t = e$": what I was getting at here is that $s$ and $t$ are both, simultaneously and technically, also just some experience $e \in E$ (at the intuitive/philosophical level of the model). Strictly speaking, equating them like that abuses notation by blurring sections in $F(R)$ and $F(G)$ with points in $E$, and by writing $s = t$ across different open sets.</li>
+  <li>Arguing that all subsets of $E$ are closed under intersections and unions simply puts the <i>discrete topology</i> on $E$ ($\tau = 2^E$, the full power set). Writing $E = (E, \tau)$ also overloads $E$ as both the underlying set and the topological space.</li>
+  <li>Calling a section $s \in F(U)$ a choice of a germ from each stalk "a la $\mathsf{AC}$" leans on intuition; formally, sections are not arbitrary choices out of $\bigsqcup_{x \;\in\; X} F_x$, but <i>continuous</i> sections $U \to \bigsqcup_{x \;\in\; X} F_x$ of the étalé space (compatible families of germs sitting inside $\prod_{x \;\in\; U} F_x$ that agree locally on open neighborhoods).</li>
+  <li>Writing $F(R) \to F(G) \in \mathbb{C}$ is mild shorthand; strictly, the restriction map is a morphism in $\text{Hom}_{\mathbb{C}}(F(R), F(G))$.</li>
+  <li>Assuming $G \subset R$ throughout (that feel-good experiences are a subset of relaxing, easy experiences) is a modeling premise chosen so that the restriction map $\text{res}_{R,\,G} : \mathcal{E}(R) \to \mathcal{E}(G)$ exists.</li>
+  <li>Defining stalks as sets of equivalence classes of germs (a filtered colimit over open neighborhoods of $x$) implicitly assumes $\mathbb{C}$ has filtered colimits and is concrete so that we can speak of elements $s \in F(U)$ (which holds for $\mathbf{Set}$, $\mathbf{Ab}$, and $\mathbf{Ring}$).</li>
+  <li>In the sheaf definition, combining Uniqueness and Existence gives <i>unique</i> existence of the glued global section $s \in F(U)$.</li>
+  <li>The pivot toward sheaves of functions near the end (where points are experiences, open sets are sets of experiences, and sections are functions on those open sets, so $\text{SSRIs}, \text{Molly} \in \mathcal{E}(E)$ and $\text{Molly} \circ \text{SSRIs} \in \mathcal{E}(R)$) largely resolves the earlier tension where I tried to send points directly to sections. For $\text{res}_{R,\,G}$ to restrict functions uniformly across open sets, they just need to share a fixed codomain (such as $E$, viewing $R, G \subseteq E$).</li>
+  <li>The long quoted passage starting "One of the main tenets of geometry..." is pulled directly from external notes; also, the category of commutative rings with identity is more commonly denoted $\mathbf{CRing}$ rather than $\mathbf{Ring}$.</li>
+</ul>
+
+<h3>Typos:</h3>
+
+
+A handful of pen slips left as-is in the transcription: lowercase "are $R$ and $G$" after a question mark; missing closing comma after "$E$" in "we may denote $E$ are"; "SSRIs reduce" (should be "reduces"); "instead '$\text{res}_{R,\,G}$'" (missing "of"); "we've went over" ("gone over"); "a experience" ("an experience"); "where what the type of totality depends on" (stray "what"); "mapped their corresponding sets" (missing "to"); "brings us up questions" ("brings up"); "the activity of $R$ ... are restrictable" ("is restrictable"); "sharing us the story" ("sharing with us"); "bare the fable" ("bear"); the doubled "that" in "Realize that, perhaps crucially, that this is"; "category of $\mathbb{C}$" (stray "of"); the repeated "Because Because" across a page turn; "restrict that section down any particular point" (missing "to"); and "in the style in $\mathsf{LEM}$" ("in the style of $\mathsf{LEM}$").
+

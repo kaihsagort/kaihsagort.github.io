@@ -1,0 +1,74 @@
+---
+title: "On being right versus becoming right"
+date: "2026-12-25"
+---
+
+
+
+<i>This was&nbsp;</i><i>originally </i><i>constructed on 18 December 2026.</i>
+
+
+
+The sad thing these days is that people do not want to argue, they want to be right; they want to skip the process of "becoming right" and simply enter "being right." The thing is that it is not profound, yet the need to disclaim that, the feeling that someone may think that it is, is the problem.
+
+
+
+What is precisely more important is that this is the exact definition of dogmatism, the deceit that will not argue, the very thing that forced Hegel's hand to write that Phenomenology.
+
+
+
+This problem, explicitly, is the fall of philosophy as a thing to be taken seriously: both internally (no one knows how to do it properly) and externally (no one cares to do it or care about it all). The same error of the people that took place in Hegel's time, at least the one he proclaimed, is taking place now, primarily due to the algorithm.
+
+
+
+Some people call this the rise of anti-intellectualism, but it is more than that symptom; it is a disease of anti-thought. Without thought, conscious or subconscious, there is nothing, and so the rise of dogmatism in various models across the internet and real life was sent to pursue this very end, the end of thought and the rise of authoritarianism (at least as "the capture of the mind").
+
+
+
+Be wary that this is not a cause for a side (the foolish "us versus them," a.k.a. the failure of mutual recognition), but a cause for the acknowledgment and respect of both sides (us and them), so as to preserve that argumentative approach as an utmost valid means of pursuing the truth, together.
+
+
+
+Much like the nature of a sheaf, we cannot construct a universal truth if our local (individual and communal) truths hold no coherence, in other words, no consistency where they overlap (see why Lawvere used Hegel?); we must be the change we want to be, wherein change begins at home. Think about it this way: if something is true, it is at least ideal that it is true regardless of where you go, that it is path-invariant. A truth that holds that principle is the most useful' there is no non-trivial cohomology impeding universal coherence, or coherence between every circumstance.
+
+
+
+Recall that a type declaration in a type-theoretic context may be considered as a circumstance in reality. In other words, we are all victims of circumference ("born of sin"), but it is up to us to properly construct our way out of the hole with, not absolute nuance, but as much nuance as humanly possible, that is, using merely the model of the theory of absolute nuance within "human reality," bound by the space of human experience and action (homotopy type theory is being-in-and-of-itself).
+
+
+
+One must put their ego away in the fact of truly attempting to pursue perfection in a subject. Pursuing perfection of a subject requires the pupil to open their mind, assume ignorance, and let the subject wash over them, and fill them up ("He that hath ears to hear, let him hear," and so open your ears and your mind will follow). However, when the ego is in the way, one has assumed dogmatic self-certainty, vehemently (passively or actively) rejecting any incoming knowledge, and thus, even more so, truth; how can you learn if you don't first assume you don't know, at least to some extent?
+
+
+
+The goal we must attain for ourselves at this very moment is an application of this principle, the putting away of the ego in the face of a particular subject this time: the truth, the final frontier of spiritual education; for all of us each and for all of us whole. Remember that the ego is, by default, insecure and infinitely fragile at the very least. This is all to say that the only way to properly pursue truth is philosophy, and the Kickstarter of the project is fueled by our own will, as much as it is unfueled by our ego.
+
+
+
+Many people who see this may not read it, let alone all the way through or take it heart. This is nothing by which to be surprise: "because strait is the fate, and narrow is the way, which leadeth unto life, and few there be that find it," so "strive to enter in at the strait gate."&nbsp;
+
+
+
+<hr style="border-color: currentcolor; border-image: none; border-style: solid none none; border-top: 2px solid currentColor; border-width: 2px medium medium; border: medium; margin: 2em 0px;" />
+
+<h3>Errata and notes</h3>
+
+
+
+The above is copied over from the original draft as written. A few references, clarifications on the mathematical analogies, and one minor slip are collected below.
+
+
+
+<h3>Notes and clarifications:</h3>
+<ul>
+  <li>On Hegel and dogmatism: the distinction between "becoming right" and "being right" nods to the Preface of the <i>Phenomenology of Spirit</i>, where Hegel pushes back against dogmatic truth treated as a static result stripped of the process that produces it. "Mutual recognition" similarly points back to his dialectic of recognition (<i>Anerkennung</i>).</li>
+  <li>On Lawvere, sheaves, and cohomology: the mention of Lawvere using Hegel points to his engagement with the <i>Science of Logic</i> (especially around cohesive toposes and the unity of opposites). On the math analogy itself: sheaf gluing turns locally consistent data into a global section when overlaps agree, while non-trivial cohomology measures the obstruction to patching local data into a global whole. Calling a truth "path-invariant" technically leans closer to homotopy or flat parallel transport than sheaf cohomology strictly speaking, though the intuition runs in the same direction.</li>
+  <li>Comparing type declarations to lived circumstances gestures at typed contexts ($\Gamma \vdash a : A$), where a judgment only holds within its ambient context.</li>
+  <li>For the three KJV lines quoted in the second half: "He that hath ears to hear, let him hear" is Matthew 11:15 (and Mark 4:9); the "strait is the gate" passage is Matthew 7:14; and "strive to enter in at the strait gate" is Luke 13:24.</li>
+</ul>
+
+<h3>Typos:</h3>
+
+
+One small slip left as-is in the third paragraph: "no one cares to do it or care about it at all" (should read "cares").
+

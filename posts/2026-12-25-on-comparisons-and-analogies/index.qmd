@@ -1,0 +1,363 @@
+---
+title: "On comparisons and analogies"
+date: "2026-12-25"
+---
+
+
+
+<i>This was&nbsp;</i><i>originally </i><i>constructed 3 days ago. I had mentioned this one to Ray as well.</i>
+
+
+
+Envision an object as an army of constituents. We may say that we may compare, or draw a comparison between, two objects $A$ and $B$ precisely when there exists an "argumentative correspondence" between at the very least one object in $A$ and at the very least one object in $B$.
+
+
+
+<ol>
+  <li>By "an army of constituents," believe in a set of characteristics, qualities, and other determinations.</li>
+  <li>By "argumentative correspondence," say an isomorphism between two constituents that exists for the sake of the current argument at hand (or point at hand); thus, by definition, this is at least a bit arbitrary. It may even perhaps be better to say that these "representative" constituents are equal up to the quality relation on which the argument is being made.</li>
+</ol>
+
+
+
+A comparison between $A$ and $B$ is a correspondence (isomorphism) between a non-empty subset of $A$ and a non-empty subset of $B$ for the sake of discussing a quality or determination both $A$ and $B$ (cf. earlier, "quality relation) have/share.
+
+
+
+
+
+Local truth is everywhere if we think of the maxim that "something is true only within the context that that something is true at the very least." The moral here is not to draw a tautology but highlight contextualism as a cornerstone for determining the truth of a thing. At the very least, at least ideally, everything is locally true (see contexts in [homotopy] type theory). The region in which it is locally true is the context at hand.
+
+
+
+
+
+This is unorthodox, but rather "morally" or "ontologically" correct (or Beautiful) than the usual, common faulty way of thinking (another symptom of algorithmic anti-nuance/polarization). Wherein comparison needs at least half of the components of each object in correspondence.
+
+
+
+
+
+Morally ("in spirit," philosophico-morally), this is bankrupt because it misses the entire point of the nature of the comparison. Since a thing is only true in the context of which it is true, at the very least (i.e., a proposition or statement is at least only locally true), a comparison — which is a proposition of sorts — is likewise at the very least locally true.
+
+
+
+
+
+Translating the maxim into this scenario, a comparison "holds," or is true, at the very least when we have a correspondence of at least just one component, as stated before.
+
+
+
+
+
+The point is that there shouldn't be anything obstructing against or imposing on an "opportunity" of comparison; the overall moral, or purpose, of the comparison is the argument being proposed (or is at least the content of the argument; here's to being arbitrary!). Remember to respect the Dialectic, transitively by way of the argument/debate's dialectic at hand.
+
+
+
+
+
+Let $U, V$ be contexts in a locale $L$ where $A, B$ are sections of an overall sheaf $X \in \text{Sh}(L)$ (i.e., $A, B \in X(\top)$, for instance) with $\text{Comp}(A, B)$ is the sheaf of their comparisons over $L$. We also have that $\bot < [\![ A = B ]\!] \le \top$ in $L$, denoting their local equality's extent being non-empty. $[\![ - ]\!]$ are called Scott brackets (after Dana Scott); it takes syntactic statements and outputs semantic truth in the ambient logic at hand.
+
+
+
+
+
+
+
+$$
+[\![ A = B ]\!] := \bigvee \{ U \in L \mid A|_U = B|_U \}.
+$$
+
+
+
+
+
+
+
+Our locale at hand:
+
+
+
+
+
+$V \le U$ means that $V$ is a narrower subcontext of $U$. Comparisons work contravariantly via the restriction map $\text{Comp}(U) \to \text{Comp}(V)$.
+
+
+
+
+
+$V \wedge U$ is the conjunction of the two contexts $V$ and $U$; the conditions of $V$ and the conditions of $U$.
+
+
+
+
+
+Arbitrary joins $\bigvee_i U_i$ merge contexts unconditionally in $L$ (satisfying infinite distributivity, $U \wedge \bigvee_i V_i = \bigvee_i (U \wedge V_i)$; $\mathsf{LEM}$ generally fails herein). In $\text{Comp}$, given compatibility on overlaps, we may glue local comparisons over $U_i$ to a comparison over $\bigvee_i U_i$.
+
+
+
+
+
+$U \to V$ is Heyting implication, the broadest context $W \in L$ such that $W \wedge U \le V$. If we let $V = [\![ A = B ]\!]$, then $W = U \to [\![ A = B ]\!]$ is the broadest/largest context wherein assuming $U$ guarantees that $A$ and $B$ agree.
+
+
+
+
+
+A Heyting-valued set is a pair $(X, [\![ = ]\!])$ of a set $X$ with an equality-extent function $[\![ \cdot = \cdot ]\!] : X \times X \to L$ satisfying symmetry and transitivity ($[\![ A = B ]\!] \wedge [\![ B = C ]\!] \le [\![ A = C ]\!]$). $[\![ A = A ]\!] = \top$ if $A$ is a global section, so it is not required axiomatically.
+
+
+
+
+
+Notice the wording of a "Heyting-valued set." Just like a real-valued function takes inputs to real numbers, a Heyting-valued set takes inputs (in this case,<sup>*</sup>) to a complete Heyting algebra. [The difference between a Heyting algebra and a complete Heyting algebra is that a Heyting algebra has finite meets and joins whereas a complete Heyting algebra (cHa) has arbitrary meets and joins (arbitrariness instead of finiteness is the property of being complete, but arbitrary joins, being definable via lower bound joins, define the arbitrary meets, so arbitrary joins are enough for completeness). In a cHa, implication automatically comes from the property of completeness and the infinite distributive law from the previous page whereas for a regular Ha, distributivity is finite and Heyting implication is required to be explicitly stated, and it only models intuitionistic propositional logic, not first-/higher-order intuitionistic logic.]
+
+
+
+
+
+<i><sup>*</sup>pairs of objects in $X$, $(A, B)$ in $X \times X$; outputs are contexts in $H$, our complete Heyting algebra</i>
+
+
+
+
+
+Classically, a model (of a theory) assigns every statement (of a language) a truth value in $\{0, 1\}$ (false or true). A Heyting-valued model generalizes this phenomenon by replacing $\{0, 1\}$ with a complete Heyting algebra $H$ (which is really just the frame of opens of $L$). Statements $\varphi$ in language $\mathcal{L}$ are mapped to truth values $[\![ \varphi ]\!]$ in $H$, and the logical connectives (i.e., $\wedge, \vee, \to, \neg, \forall, \exists$) are interpreted using lattice operations of $H$.
+
+
+
+
+
+Let a cHa $H$ and a first-order language $\mathcal{L}$. Then a Heyting-valued structure/model $\mathcal{M}$ consists of:
+
+
+
+
+
+1) A Heyting-valued set as defined previously on the previous page.
+
+
+
+
+
+2) Interpretations of $\mathcal{L}$ that respect equality: For every $n$-ary relation symbol $R$ in $\mathcal{L}$, we have a map $[\![ R ]\!] : X^n \to H$:
+
+
+
+<ul>
+  <li>Strictness: $[\![ R(a_1, \dots, a_n) ]\!] \le [a_1 = a_1] \wedge \dots \wedge [a_n = a_n]$;</li>
+  <li>Extensionality: $[\![ R(a_1, \dots, a_n) ]\!] \wedge [a_1 = b_1] \wedge \dots \wedge [\![ a_n = b_n ] \le [\![ R(b_1, \dots, b_n) ]\!]$</li>
+</ul>
+
+
+
+3) We also have a recursive truth (e)valuation mapping $\varphi \mapsto [\![ \varphi ]\!] \in H$.
+
+
+
+
+
+Once we have that atomic formulas have their own respective values in $H$ (e.g., $a = b \mapsto [\![ a = b ]\!]$ and $R(a_1, \dots, a_n) \mapsto [\![ R(a_1, \dots, a_n) ]\!]$), we may extend this uniquely to all formulas $\varphi$ in $\mathcal{L}$ (parameterized by $X$) by induction:
+
+
+
+
+
+
+a) $\top = [\![ \top ]\!]$, $\bot = [\![ \bot ]\!]$<br />
+b) $[\![ \varphi \wedge \psi ]\!] = [\![ \varphi ]\!] \wedge [\![ \psi ]\!]$<br />
+c) $[\![ \varphi \vee \varphi ]\!] = [\![ \varphi ]\!] \vee [\![ \psi ]\!]$<br />
+d) $[\![ \varphi \to \psi ]\!] = [\![ \varphi ]\!] \to [\![ \psi ]\!]$<br />
+e) $[\![ \neg \varphi ]\!] = [\![ \varphi ]\!] \to \bot$<br />
+f) $[\![ \exists x\, \varphi(x) ]\!] = \bigvee_{a \;\in\; X} ([\![ a = a ]\!] \wedge [\![ \varphi(a) ]\!])$<br />
+g) $[\![ \forall x\, \varphi(x) ]\!] = \bigwedge_{a \;\in\; X} ([\![ a = a ]\!] \to [\![ \varphi(a) ]\!])$
+
+
+
+
+
+
+Completeness of $H$ is required for $\exists$ and $\forall$ as they range over $X$ which can be infinite in principle; also, if every element of $X$ is global, $[\![ a = a ]\!] = \top$.
+
+
+
+
+
+At last, $\mathcal{M}$ is a Heyting-valued model of a theory $T$ if every axiom is true (i.e., $\forall \varphi \in T\ [\![ \varphi ]\!] = \top$).
+
+
+
+
+
+<i>*Sorry for switching between lowercase and uppercase for sheaves</i>
+
+
+
+
+
+Recall that formulas in $\mathcal{L}$ are parameterized by $X$ (or elements of $X$).
+
+
+
+
+
+Let us connect this structure/construction to our original scenario as faithfully as possible.
+
+
+
+
+
+Our Heyting-valued set for our comparisons says that
+
+
+
+<ul>
+  <li>$X$ is our universe of objects under discussion where $A \in X$ is an "army of constituents."</li>
+  <li>$L$ (or our cHa $H$) is our locale of argumentative contexts or quality relations.</li>
+  <li>$[\![ A = B ]\!] \in L$ is the "extent of comparison" between $A$ and $B$, the join of all contexts $U \in L$ such that $A$ and $B$ share an argumentative correspondence ($A|_U = B|_U$); we defined it earlier on page 3, too.</li>
+  <li>Since complete Heyting-valued sets over $L$ are equivalent to sheaves in $\text{Sh}(L)$, $[\![ A = B ]\!]$ is the truth value of the comparison sheaf $\text{Comp}(A, B)$; specifically, $[\![ A = B ]\!]$ is the "support" of $\text{Comp}(A, B)$, or the largest open in $L$ on which $\text{Comp}(A, B)$ is inhabited: $\text{supp}(\text{Comp}(A, B)) = \bigvee \{ U \in L \mid \text{Comp}(A, B)(U) \neq \emptyset \}$.</li>
+  <li>$\bot < [\![ A = B ]\!]$ : a comparison holds whenever at least one representative constituent corresponds</li>
+</ul>
+
+
+
+"$X$ wrt $Y$" is a restriction map down from $X$ to $Y$, where $Y \le X$; $Y \le X \implies \text{res}_{X,\,Y}$.
+
+
+
+
+
+We previously said that a comparison exists for the sake of the argument at hand. Within $\mathcal{M}$, the point/claim of the argument is a predicate $R(x)$ or formula $\varphi(x)$.
+
+
+
+
+
+Our extensionality axiom, written $[\![ \varphi(A) ]\!] \wedge [\![ A = B ]\!] \le [\![ \varphi(B) ]\!]$, simply says that within any context wherein $A$ and $B$ ($[\![ A = B ]\!]$), whatever holds of $A$ ($\varphi(A)$) automatically transfers to $B$ ($\varphi(B)$). We can realize that our axiom of extensionality is like a symmetric, proof-relevant modus ponens along a comparison, behaving like a transport version of modus ponens (like path induction, a.k.a., transport from homotopy type theory).
+
+
+
+
+
+We match the shapes:
+
+
+
+<ul>
+  <li>$[\![ \varphi(A) ]\!]$ is some proposition $P$,</li>
+  <li>$[\![ A = B ]\!]$ is some $(P \to Q)$ implication, and</li>
+  <li>$[\![ \varphi(B) ]\!]$ is some proposition $Q$ ;</li>
+</ul>
+
+
+
+
+
+$$
+P \wedge (P \to Q) \le Q.
+$$
+
+
+
+
+
+
+
+We've discussed "comparisons" as constituent-level local equalities; let us bring this notion higher, or make it "stronger," so to speak.
+
+
+
+
+
+Recall that $\text{Comp}(A, B)$ is the constituent-level comparison sheaf as the method for local agreement of constituents, $\bot < [\![ A = B ]\!]$).
+
+
+
+
+
+Let us introduce a relation-level sheaf $\text{Ana}(R, S)$ for analogies between relations<sup>$\Delta$</sup> $R := (A, B)$ and $S := (C, D)$ (we write proportional analogies as $A : B :: C : D$, like from grade school or elementary; "A is to B as C is to D")
+
+
+
+
+
+<i><sup>$\Delta$</sup>binary relations</i>
+
+
+
+
+
+In this regard, or system of regards, a comparison is a 0-dimensional sheaf that tracks correspondence witnesses on the open/context at hand; on the other hand, an analogy is 1-dimensional sheaf witnessed by a local<sup>*</sup> equivalence of relational activity across contexts:
+
+
+
+
+
+
+
+$$
+[\![ R \approx S ]\!] = \bigvee \{ U \in L \mid R|_U \simeq S|_U \}
+$$
+
+
+
+
+
+
+
+Where we have restriction maps when $V \le U$:
+
+
+
+
+
+
+
+$$
+\text{Ana}(R, S)(U) \to \text{Ana}(R, S)(V).
+$$
+
+
+
+
+
+
+
+<i><sup>*</sup>$[\![ R \approx S ]\!]$ need not be $\top$; "stronger" refers to being higher-order in terms of what is matched (relations instead of constituents), not being closer to total or absolute identity.</i>
+
+
+
+<hr style="border-color: currentcolor; border-image: none; border-style: solid none none; border-top: 2px solid currentColor; border-width: 2px medium medium; border: medium; margin: 2em 0px;" />
+
+<h3>Errata and notes</h3>
+
+
+
+The above is transcribed verbatim from the original handwritten sheets (save for scribble corrections). A few formal slips, clarifications on the analogies, and pen slips are collected below.
+
+
+
+<h3>Mathematical errata:</h3>
+<ul>
+  <li>In the bracketed note on complete Heyting algebras, I reversed the wording on meets and joins: it is arbitrary <i>meets</i> that are definable as the join of all lower bounds ($\bigwedge S = \bigvee \{ x \in H \mid \forall s \in S,\, x \le s \}$), which is why having arbitrary joins suffices for completeness.</li>
+  <li>In clause (c) of the recursive truth evaluation, I accidentally wrote $[\![ \varphi \vee \varphi ]\!]$ on the left instead of $[\![ \varphi \vee \psi ]\!]$.</li>
+  <li>Calling Heyting-valued extensionality ($[\![ \varphi(A) ]\!] \wedge [\![ A = B ]\!] \le [\![ \varphi(B) ]\!]$) "proof-relevant" like HoTT transport works well as an intuition, though strictly speaking Heyting-valued logic over a locale $L$ is proof-irrelevant (truth values live in a poset/thin category, so there is at most one witness of $\le$). Genuine proof-relevance only appears if you keep the full sheaf of correspondence witnesses $\text{Comp}(A, B)$ rather than collapsing to its support $[\![ A = B ]\!]$, or move up to a type-theoretic / $\infty$-groupoid setting.</li>
+</ul>
+
+<h3>Notes and clarifications:</h3>
+<ul>
+  <li>On transitivity of comparisons: the bare "at least one shared constituent" relation from the opening page is not transitive on its own (since $A$ can match $B$ on one quality and $B$ can match $C$ on a completely different one). Making $[\![ A = B ]\!]$ satisfy Heyting-valued transitivity ($[\![ A = B ]\!] \wedge [\![ B = C ]\!] \le [\![ A = C ]\!]$) works precisely because taking the meet $\wedge$ restricts both comparisons to a <i>shared</i> context/quality relation $U$.</li>
+  <li>On $\text{Comp}(A, B)$ vs. $[\![ A = B ]\!]$: if $A, B \in X(\top)$ are sections of a sheaf $X$, the literal equality condition $A|_U = B|_U$ defines a subterminal sheaf (at most one witness per open $U$). When $\text{Comp}(A, B)$ is treated as tracking distinct correspondence witnesses between constituents, its support $\text{supp}(\text{Comp}(A, B))$ is technically the truth value of "there exists a correspondence between $A$ and $B$" rather than bare equality $A|_U = B|_U$.</li>
+  <li>Throughout the notes, $L$ and $H$ are used pretty interchangeably. Strictly, $H$ is the frame/complete Heyting algebra while $L$ is the corresponding locale (the same object in $\mathbf{Loc} = \mathbf{Frm}^{\text{op}}$, with $H = \mathcal{O}(L)$).</li>
+  <li>When stating that "complete Heyting-valued sets over $L$ are equivalent to sheaves in $\text{Sh}(L)$," "complete" specifically refers to <i>Cauchy-completeness</i> (or singleton-completeness) of the $L$-valued set itself, not just completeness of the Heyting algebra $L$.</li>
+  <li>In the Heyting-valued set definition, symmetry is $[\![ A = B ]\!] = [\![ B = A ]\!]$, and $[\![ A = B ]\!] \le [\![ A = A ]\!] \wedge [\![ B = B ]\!]$ follows automatically from symmetry and transitivity.</li>
+  <li>"defined previously on the previous page" and "we defined it earlier on page 3, too" are leftover page references from the original lined sheets (pointing back to the Heyting-valued set definition and $[\![ A = B ]\!] := \bigvee \{ U \in L \mid A|_U = B|_U \}$).</li>
+  <li>In "$Y \le X \implies \text{res}_{X,\,Y}$," an ambient contravariant functor/sheaf is implicitly assumed so that the refinement $Y \le X$ induces the restriction map.</li>
+  <li>Calling $\text{Comp}(A, B)$ a "0-dimensional sheaf" and $\text{Ana}(R, S)$ a "1-dimensional sheaf" is an intuitive higher-categorical distinction (matching objects/constituents vs. relations), rather than topological dimension. Likewise, writing $R := (A, B)$ treats a binary relation as a paired instance/arrow rather than a subset $R \subseteq A \times B$, matching the proportional analogy $A : B :: C : D$.</li>
+</ul>
+
+<h3>Typos:</h3>
+
+
+A handful of pen slips left as-is in the transcription: missing closing quotation mark in '("quality relation)'; the period before "Wherein" and capitalized "Beautiful"; "with $\text{Comp}(A, B)$ is the sheaf" (awkward phrasing); plural "Scott brackets" paired with singular "it takes"; "Let a cHa $H$..." (missing "us take" or "be given"); single and mismatched brackets in Strictness and Extensionality ($[a_1 = a_1]$, $[a_n = a_n]$, $[a_1 = b_1]$, and $[\![ a_n = b_n ]$); missing period after "corresponds"; missing verb in "wherein $A$ and $B$ ($[\![ A = B ]\!]$)"; stray closing parenthesis in "$\bot < [\![ A = B ]\!]$)."; missing period after 'D")'; and "an analogy is 1-dimensional sheaf" (missing "a").
+

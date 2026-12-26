@@ -1,0 +1,101 @@
+---
+title: "Mathematics, Beauty, and the Absolute"
+date: "2026-09-10"
+---
+
+
+
+<i>This comes from a conversation with <a href="https://www.neilssciencejournal.com/" target="_blank">Neil Tendian</a>. There have been a few trivial, ignorable edits.</i>
+
+
+
+I've recently thought about mathematics is, and that's quite really what it is: the dualistic game of abstraction and generalization; the generalization-categorization of concrete objects, and then their movement into the abstract (for more pure mathematics) for "purer" generalization, and then another movement into a "higher" abstraction, and so on and so forth, envisioning a mission toward Mathematics (note the capital "M").
+
+
+
+Furthermore, for example: we may speak of <a href="https://en.wikipedia.org/wiki/Homotopy_type_theory#Key_concepts" target="_blank">a posited object $A$ of a type $T$</a>, notationally, $A : T$, read "A of type T" or shortly "A of T" (remember and continuously recall that the goal of Mathematics is to realize itself through this previously-mentioned mission); we then must generalize $A$ to "usefulability" as it [usefulness] pertains to the abstract criteria of an abstract type $T$ (abstracting the "useful" determinations: qualities, quantities, etc., of $A$) so as to then perhaps discover other objects $B$ and $C$ of the same type $T$ (perhaps soon-to-be $T_1$); the goal, now refurbished, is to discover the other types $T_2$, $T_3$, and so on, of this type universe, wherein we perform the same game, even universally: starting with $A :T_2$, generalizing $A : T_2$ to discover $B : T_2$ and $C: T_2$ (and perhaps more), "completing" $T_2$ (and previously $T_1$), and (most importantly!) inductively, "completing" all $T_n$ for all $n \in$ <a href="https://en.wikipedia.org/wiki/Natural_number" target="_blank">$\mathbb{N}$</a> (read "for all natural numbers"); in this way, funnily enough, Mathematics is the relationship of enumeration of a universe of types by way of the natural numbers (truly seemingly to be "natural" in this regard), a la <a href="https://en.wikipedia.org/wiki/Natural_number#Set-theoretic_definition" target="_blank">the von Neumann construction of the natural numbers</a>, colloquially(?) speaking.
+
+
+
+<i>In other words, Mathematics is then <a href="https://en.wikipedia.org/wiki/Georg_Wilhelm_Friedrich_Hegel#Absolute_spirit" target="_blank">Absolute Spirit</a>.</i>
+
+
+
+<span></span>
+
+<!--more-->
+
+
+
+
+
+[From a Neil Tendian story, from Thursday, 27 August 2026, 14:39 PM: "if, and for god forbid absolutely nothing else, I Love Mathematics for the absolutely BEAUTIFUL words it supplies – and not just the lexicology but the new semantics it supplies to old words/phrases
+
+
+
+
+
+
+
+<span ><a href="https://en.wikipedia.org/wiki/Conjugation#Mathematics" target="_blank">conjugate</a></span><span >, </span><span ><a href="https://link.springer.com/article/10.1023/A:1005079615846" target="_blank">inconjugate</a></span><span >&nbsp;[or </span><span ><i><a href="https://arxiv.org/html/1907.02898v1#S5" target="_blank">inconjugate</a></i></span><span >], </span><span ><a href="https://en.wikipedia.org/w/index.php?search=%22on+the+nose%22+%22in+mathematics%22&amp;title=Special%3ASearch&amp;profile=advanced&amp;fulltext=1&amp;ns0=1" target="_blank">on the nose</a></span><span >, "</span><span ><a href="https://en.wikipedia.org/wiki/Up_to" target="_blank">up to</a></span><span >", </span><span ><a href="https://en.wikipedia.org/wiki/Lift_(mathematics)" target="_blank">lifting</a></span><span >, </span><span ><a href="https://en.wikipedia.org/wiki/Glossary_of_mathematical_jargon#:~:text=upstairs%2C%20downstairs" target="_blank">upstairs, downstairs</a></span><span >, </span><span ><a href="https://en.wikipedia.org/wiki/Fiber_(mathematics)" target="_blank">fiber</a>, <a href="https://en.wikipedia.org/wiki/Covering_space" target="_blank">covering</a></span><span >, </span><span ><a href="https://en.wikipedia.org/wiki/Image_(mathematics)" target="_blank">image</a></span><span >, </span><span ><a href="https://en.wikipedia.org/wiki/Preimage" target="_blank">pre-image</a></span><span >, </span><span ><a href="https://en.wikipedia.org/wiki/Surjective_function" target="_blank">surject</a></span><span >, </span><span ><a href="https://en.wikipedia.org/wiki/Mutation_(algebra)" target="_blank">homotope</a></span><span >, </span><span ><a href="https://en.wikipedia.org/wiki/Projection_(mathematics)" target="_blank">project</a></span><span >, </span><span ><a href="http://en.wikipedia.org/w/index.php?search=weak+mathematics+weak+deepcat%3AMathematics&amp;title=Special%3ASearch&amp;profile=advanced&amp;fulltext=1&amp;advancedSearch-current={&quot;fields&quot;%3A{&quot;deepcategory&quot;%3A[&quot;Mathematics&quot;]%2C&quot;plain&quot;%3A[&quot;weak&quot;]}}&amp;ns0=1" target="_blank">weakly</a></span><span >, </span><span ><a href="https://en.wikipedia.org/wiki/Spectrum_(disambiguation)#Mathematics" target="_blank">spectral</a></span><span >,&nbsp;</span><span ><a href="https://en.wikipedia.org/wiki/%C3%89tale" target="_blank">etale</a></span><span > [</span><span >sic],</span><span > </span><span ><a href="https://en.wikipedia.org/wiki/Woodbury_matrix_identity#:~:text=push-through%20identity" target="_blank">pushes through</a></span><span >, </span><span ><a href="https://en.wikipedia.org/wiki/Pushout_(category_theory)" target="_blank">pushed out</a></span><span >, </span><span ><a href="https://en.wikipedia.org/wiki/Pullback" target="_blank">pulled back</a></span><span >, </span><span ><a href="https://en.wikipedia.org/wiki/Pushforward" target="_blank">pushed forward</a></span><span >, </span><span ><a href="https://en.wikipedia.org/wiki/Glossary_of_mathematical_jargon#factor_through" target="_blank">factors through</a></span><span >, </span><span ><a href="https://en.wikipedia.org/wiki/Modulo_(mathematics)" target="_blank">modulo</a></span><span >, </span><span ><a href="https://en.wikipedia.org/wiki/Modulo_(mathematics)#Modding_out" target="_blank">modded out</a></span><span >, </span><span ><a href="https://en.wikipedia.org/wiki/Quotient_(universal_algebra)" target="_blank">quotiented out</a></span><span >, </span><span ><a href="https://en.wikipedia.org/wiki/Immersion_(mathematics)" target="_blank">immerses</a></span><span >, </span><span ><a href="https://en.wikipedia.org/wiki/Map_(mathematics)" target="_blank">maps</a></span><span >, </span><span ><a href="https://en.wikipedia.org/wiki/Parametrization_(geometry)" target="_blank">reparametrized</a></span><span >, "</span><span ><a href="https://en.wikipedia.org/wiki/Hilbert_symbol#Properties" target="_blank">choosing suitable</a></span><span >..."</span>
+
+
+
+SO MANY BEAUTIFUL PHRASES I LOVE THEM ALL"]
+
+
+
+<span></span>
+
+
+
+[My response from, Thursday, 27 August 2026, 17:51 PM: "more proof of <a href="https://eugeniacheng.com/math/about/" target="_blank">the Beauty of mathematics</a>, it seems; they're able to be used in any context because of their abstract nature, particularly outside of mathematics; this specific abstract nature that each term and phrase bear, bred by the spirit of Mathematics, is not only an example of this Beauty, but how Mathematics is indeed the truest/purest/highest form of Beauty
+
+
+
+after all, "<a href="https://www.scientificamerican.com/article/infinity-category-theory-offers-a-birds-eye-view-of-mathematics1/#:~:text=mathematics%20is%20the%20science%20of%20analogy" target="_blank">Mathematics is the science of analogy" (Atiyah, i think)</a>; the anology stretches far beyond the use within mathematics as a result of the universality of the very most, pure and abstract, Mathematical Beauty previously spoken and accounting for in its great way
+
+
+
+(not entirely sure, though, that i'm right in any of this, transitively from my not being sure of my understanding of your "Beauty")"]
+
+<span><!--more--></span>
+
+
+
+
+
+Even so, the Absolute is never<i>&nbsp;</i>meant to finish its mission; if it ever did finish its mission, it would mean that everything that has ever helped in doing so (by being a determination) is in a catatonic state (a la the <a href="https://en.wikipedia.org/wiki/Simulacra_and_Simulation" target="_blank">Baudrillardian ethnology</a> of [<a href="https://en.wikipedia.org/wiki/Axiom_of_extensionality" target="_blank">the axiom of extensionality</a> of] <a href="https://en.wikipedia.org/wiki/Zermelo%E2%80%93Fraenkel_set_theory" target="_blank">ZFC/set theory</a>). But if everything were ever in a catatonic state, it would mean the Absolute, as a reflection of all of these catatonic determinations, is then itself also dead, a contradiction of the definition of the Absolute. This mode that is the Absolute has not changed away from the Idea of the self-sacrifice, but simply changed away from the Concept of mere knowledge (Spinoza) to the Concept of self-knowledge; in other words, Absolute Spirit is then now the action of realization, not as usual, but of itself, from itself to itself.
+
+
+
+I've realized that type theory is the purest form of Mathematical practice/ritual, the one that is closest to the Absolute; it is proposition and proof in one (as per the <a href="https://en.wikipedia.org/wiki/Curry%E2%80%93Howard_correspondence#Curry%E2%80%93Howard%E2%80%93Lambek_correspondence" target="_blank">Curry-Howard-Lambek correspondence</a>, a.k.a. "<a href="https://ncatlab.org/nlab/show/computational+trilogy" target="_blank">computational trinitarianism</a>"), and it is premise and conclusion in one; its behavior is not only the purest model of Ontology itself, but the purest model of Philosophy itself (<a href="https://en.wikipedia.org/wiki/Model_theory" target="_blank">model-theoretically speaking</a>, only loosely); it is perpetually, upwardly self-propelling (a la the previously mentioned project of Mathematics).
+
+
+
+The ontology of asymptotic functions is Kantian, things[-in-themselves] being transcendental and all that jazz (in this instance, the other side of the asymptotic function or linear inequality is what is transcendental for Kant; for Kant, the limit is indeed "approached," but only in principle, and never reached or touched). Then asymptotes themselves are the Hegelian completion of the partial Kantian framework that is the function up until the asymptote (wherein the function&nbsp;<i>and</i>&nbsp;the asymptote together complete the ontology).
+
+
+
+Furthermore, the <a href="https://en.wikipedia.org/wiki/Mathematical_structure" target="_blank">structure</a> is <a href="https://en.wikipedia.org/wiki/Operation_(mathematics)" target="_blank">closed</a>; specifically, the structure is an <a href="https://en.wikipedia.org/wiki/%E2%88%9E-groupoid" target="_blank">$\infty$-groupoid</a>, a la <a href="https://en.wikipedia.org/wiki/Homotopy_type_theory#Early_history:_model_categories_and_higher_groupoids" target="_blank">HoTT</a> (homotopy type theory; resembling not only the ontology of Hegel's absolute spirit, but even just absolute spirit itself) hence the need for, and knowledge of, type theory.
+
+
+
+Here, philosophy and the mathematics live on different propositional h-levels (<a href="https://en.wikipedia.org/wiki/Bertrand_Russell" target="_blank">a la Russell</a>). Hegelian mechanics is the mechanics of mathematics; in other words, it is the engine of mathematics, and is the mechanical system of mathematics, it&nbsp;<i>is</i>&nbsp;(being in that right). The non-contradictory fashion of type theory and HoTT is necessarily a consequence of the contradictory fashion of Hegelian mechanics. Better yet, like a system of gears, Hegelian mechanics is akin to <a href="https://en.wikipedia.org/wiki/Theory_(mathematical_logic)#Subtheories_and_extensions" target="_blank">a supersystem (a la subsystem)</a> of two gears that move in a particular direction, in control of a subsystem of gears, the type theory/HoTT complex, that necessarily must move in the opposite direction (directions representing negation, of course). Of course, this could perhaps be interpreted as its own very dialectic of negation.
+
+
+
+Everything that is not Mathematics is a degenerate and special case of Mathematics, as determinations of Mathematics in the form of mathematics.
+
+
+
+Spinoza was wrong that knowledge is the end goal in-and-of-itself but half-right that knowledge is the end goal in-and-for-itself, only to be full-right if combined with the other half, the other in-and-for-itself, that is, that it is not simply knowledge that is the end goal, but what is knowledge of mathematics (or Mathematics); this is quite coincidental*, hence this monist-pluralist dilemma/battle by proxy. (*Yeah, right. It really isn't.)
+
+
+
+A major point: "mathematics" is not "Mathematics" akin to how "spirit" is not "Spirit."
+
+
+
+And finally, in HoTT, we have the concept of <a href="https://en.wikipedia.org/wiki/Homotopy_type_theory#The_univalence_axiom" target="_blank">the univalence axiom: $(A \simeq B) \simeq (A = B)$</a>. The motion of Hegelian sublation is precisely this, wherein multiverses of decisions in the form of the false sense of decision, or in the form of the illusion of choice, collapse into the Absolute.&nbsp;
+

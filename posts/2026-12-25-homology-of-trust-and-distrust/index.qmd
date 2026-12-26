@@ -1,0 +1,84 @@
+---
+title: "Homology of trust and distrust"
+date: "2026-12-25"
+---
+
+
+
+<i>This was&nbsp;</i><i>originally constructed on&nbsp;</i><i>5 July 2026.</i>
+
+
+
+
+
+$$
+\begin{array}{ccccccc}
+{{\Large\bigcirc}}\kern-1.08em\text{T}\kern0.36em &
+&
+\text{cooperation} &
+\xrightarrow{\hspace{1.2em} f_3 \hspace{1.2em}} &
+\text{skepticism} & & \\
+& \phantom{\text{xxxxxxxx}} & \Big\uparrow\rlap{\scriptstyle f_2} & \phantom{\text{xxxxxxxx}} & \Big\downarrow\rlap{\scriptstyle f_4} & \phantom{\text{xxxxxxxx}} & \\
+\text{self-other} &
+\xrightarrow[\hspace{1.2em} f_1 \hspace{1.2em}]{} &
+\text{skepticism} & &
+\text{competition} &
+\xrightarrow[\hspace{1.2em} f_5 \hspace{1.2em}]{} &
+\text{self-other}
+\end{array}
+$$
+
+
+
+
+
+A sequence is exact when $Ker(f_j) = Im(f_i)$ for $i, j \in \mathbb{Z}$ where $j = i + 1$. So, really, $Ker(f_{i + 1}) = Im(f_i)$.
+
+
+
+Homology is the measurement of how much a sequence fails to be exact, that is, fails off of the trail and away from the beaten path.
+
+
+
+Each failure in the sequence, each hole in the ground, is identified with a homology group for that particular hole (be it, at some $i$):
+
+
+
+$$H_{i} = \frac{Ker(f_{i + 1})}{Im(f_i)}\text{.}$$
+
+
+
+Almost like, or much alike, the Kronecker delta, it can be viewed as a binary scenario/function; in particular $H_{i}$ is either the trivial group ($G = {e}$) when there is no hole for the chosen map, or not when there <u>is</u>&nbsp;a hole for the chosen map.
+
+
+
+Since $Ker(f_{i + 1})$ should equal $Im(f_i)$, any difference should be noticed in a quotient of the two.
+
+
+
+If $1 + 2$ should equal $3$, any difference should be notice in a subtraction of the two (namely: $3 = (1 + 2)$) wherein difference would mean this "subtraction homology" (or "arithmetic homology," perhaps?) is not the trivial $0$ (i.e., $3 - (1 + 2) \neq 0$; however, this homology&nbsp;<u>would</u>&nbsp;be the trivial $0$ since $3 - (1 + 2)$ is clearly $0$).
+
+
+
+To write this idea better, consider we say that: If $succ(n)$ should equal $n + 1$ (à la von Neumann if it helps), any difference should hopefully be noticed in this, so-called, "succession homology," if you will, of the two namely(?), a quotient $^{(n + 1)} / _{\text{succ}(n)}$, where if $succ(n) = n + 1$ (which it indeed does), we get the trivial group, while, on the other hand, if $succ(n)$ [somehow] $\neq n + 1$, we get the fluff that he's imbalanced over ideal scenario (à la an ideal chain complex). (With every tear of the nearest page, we get a "random" amount of edgings, from none to the maximum amount, none representing the trivial group). Our fluff may be positive or negative.
+
+
+
+All this being said is to say that we may now start considering what all of this could mean or imply for our sequence $T$.
+
+
+
+The image of $f_{1}$ could be considered the skepticism which we arrived at from the necessary self-other dialectic; that is, skepticism of the difference, perhaps leading into an endosymbiosis paradigm. The kernel of $f_{2}$ could be considered the skepticism of difference that birthed the "setting aside of differences" that is precisely&nbsp;<u>cooperation</u>.
+
+
+
+Now, to question if $Ker(f_{2}) \overset{?}{=} Im(f_{1})$ is to ask: "Did skepticism of our differences indeed lead to the settlement of our differences?" Or, perhaps, better yet, "Is the skepticism of our differences indeed the resolution of our skepticism (of our differences)?"
+
+
+
+Well, if we take the use of the word "resolution" as we took it when we talked about the elementary school resolution of the "beginning, middle, and end" storyline as little children, we would have our answer to be a solid "Indeed!," meaning&nbsp;$Ker(f_{2}) \overset{\checkmark}{=} Im(f_{1})$.
+
+
+
+Perhaps out of <span style="display: inline-block; line-height: 1.15; padding: 1em 0px; position: relative; text-align: center; vertical-align: baseline;"><span style="font-size: 0.85em; left: 50%; position: absolute; top: 0.2em; transform: translateX(-50%); white-space: nowrap;">ignorant,</span>laziness<span style="bottom: 0px; font-size: 0.85em; left: 50%; position: absolute; transform: translateX(-50%); white-space: nowrap;">arrogant,</span></span> or <span style="display: inline-block; line-height: 1.15; padding: 1em 0px; position: relative; text-align: center; vertical-align: baseline;"><span style="font-size: 0.85em; left: 50%; position: absolute; top: 0.2em; transform: translateX(-50%); white-space: nowrap;">wise,</span>clairvoyance,&nbsp;<span style="bottom: 0px; font-size: 0.85em; left: 50%; position: absolute; transform: translateX(-50%); white-space: nowrap;">humble,</span></span>it is supposed that this is true for all&nbsp;$Ker(f_{2}) \overset{?}{=} Im(f_{1})$ in the sequence $T$ as a consequence of their actual, "linguistic" or "philosophical" meanings (à la the method in which we uncovered that&nbsp;$Ker(f_{2}) \overset{\checkmark}{=} Im(f_{1})$).
+

@@ -1,0 +1,507 @@
+---
+title: "Adjoint functors"
+date: "2026-12-25"
+---
+
+
+
+<i>This was originally constructed on 2 November 2026.</i>
+
+
+
+
+
+A category $C$ is a collection of objects $A, B, C, \dots$ together with a collection of morphisms $f, g, h, \dots$ where $f : A \to B$ denotes $A$ as the domain (or source) of $f$ and $B$ denotes the codomain (or target) of $f$. The rules of a category with respect to these collections is as follows:
+
+
+
+<ul>
+  <li>If $f : A \to B$ and $g : B \to C$, then $g \circ f : A \to C$ s.t. $h \circ (g \circ f) = (h \circ g) \circ f$. (Composition)</li>
+  <li>There exists an identity arrow to all objects: If $A$ is an object, then $A$ has an arrow $\text{id}_A : A \to A$ ("Do nothing") s.t. $f \circ \text{id}_A = \text{id}_B \circ f = f$ for some $f : A \to B$. (Identity)</li>
+</ul>
+
+
+
+There is no isolated object (the "thing-in-itself"). Furthermore, an object is not defined by its constituents, but the totality of its external relationships; in this case, the totality of all outgoing and incoming arrows, as well as its behavior with respect to these arrows. An arrow, or a morphism, equivalently speaking, is a process, a program even.
+
+
+
+
+
+Now, suppose we posit two distinct categories $\mathbb{C}$ and $\mathbb{D}$. In order to relate them, we we require a certain construction for carrying the data of $\mathbb{C}$ to/into $\mathbb{D}$. This construction is called a functor, namely $R : \mathbb{C} \to \mathbb{D}$. A functor does the following:
+
+
+
+<ul>
+  <li>if $x$ in $\mathbb{C}$, then $R : x \mapsto R(x)$ in $\mathbb{D}$;</li>
+  <li>$p : x \to x'$ in $\mathbb{C}$, then $R : p \mapsto R(p)$ in $\mathbb{D}$ s.t. $R(p) : R(x) \to R(x')$ in $\mathbb{D}$;</li>
+  <li>$R(\text{id}_x) = \text{id}_{R(x)}$;</li>
+  <li>and $R(p_2 \circ p_1)$ is equal to $R(p_2) \circ R(p_1)$.</li>
+</ul>
+
+
+
+Imagine $\mathbb{C}$ as a rich, highly-structured world (a world of crystals) while $\mathbb{D}$ is a barren, lowly-structured world (piles of [crystal] dust). With this in mind, a functor $R : \mathbb{C} \to \mathbb{D}$ is an act or a process of "forgetting" so to speak. It takes a crystal $x$ in $\mathbb{C}$ and turns it into, or at least views it as, a pile of dust $R(x)$ in $\mathbb{D}$. By the way of forgetting this structure of $x$ along $R$, we cannot reverse $R$. $R$ is not injective, nor surjective. (Notice the preserving behavior of the functor. Since all objects are defined by their relationships w/ other objects via arrows in and out of them, to discuss a construction working upon an object, the construction would need to respect the categorical components of that very object; this respect is realized by way of preserving the objects very categorical components, namely, the identity arrow. This similarly goes for arrows and categories as well. Explicitly, a construction (or process) upon an arrow will respect the arrow and/or its categorical components by way of preserving these very components, namely, by way of preserving composition, associativity, and its relationship with the identity arrow of an object; similarly, a construction upon a category will respect the category and/or its category-theoretic components by way of preserving these very components, namely, by way of preserving the components of its very constituents above: the object and the arrow. Since, an object is solely defined by its arrows, or external relationships, doing anything upon an object is simply doing that thing (or act) upon the very category-theoretic components of the object that supply the object's very being; in this way, "you are what you do," a call back to the great, late Aristotle. Remember this any time you discover or invent a categorical construction; <u>respect</u> is reciprocated within the art of mathematics.)
+
+
+
+
+
+Anyway, let us pick a raw object ($y$) from $\mathbb{D}$ and a rich object ($x$) in $\mathbb{C}$. We want to see how $y$ relates to $x$; of course, being inside two separate categories, we cannot simply draw an arrow between them, in order to do so.
+
+
+
+
+
+Since $R : \mathbb{C} \to \mathbb{D}$, we can push across this boundary by discussing some $R(x)$ in $\mathbb{D}$, such that $g : y \to R(x)$ in $\mathbb{D}$. But remember that $\mathbb{C}$ is rich and $\mathbb{D}$ is bare (or barren), so how is this relationship even meant to come to fruition? Since $y$ is bare, and $x$ is rich, in order to have a relationship inside the bare category ($\mathbb{D}$), the objects in said relationship must all (both, in this case), be bare; by that logic, however, $R$ is reduction, or forgetting, as previously stated. And, of course, this system is a two-way street, with an obvious $f : L(y) \to x$ in $\mathbb{C}$ as for the other direction, where $L$ is then elevation, or generation.
+
+
+
+
+
+$R$ <u>forgets</u> structure while $L$ <u>generates</u> structure, and $\mathbb{C}$ has rich structure while $\mathbb{D}$ has bare structure; for this reason, remembering the purpose of trying to relate $y$ to $x$ in lieu of a direct arrow, we may call $R(x)$ and $L(y)$ ambassadors from $\mathbb{C}$ and $\mathbb{D}$, for $x$ and $y$, inside $\mathbb{D}$ and $\mathbb{C}$, respectively. $L(y)$ is the purest-from-restriction, or "freest," $\mathbb{C}$-structure that $L$ can generate from the free, raw $y$ in the barely structured $\mathbb{D}$; equivalently, $R(x)$ is $x$ post-forgetting structure, by way of $R$, in order to fit into $\mathbb{D}$, or with the other objects of $\mathbb{D}$.
+
+
+
+
+
+The definition of adjoint functors is on the following page.
+
+
+
+
+
+For our $L : \mathbb{D} \to \mathbb{C}$, and $R : \mathbb{C} \to \mathbb{D}$, we say that $L$ is left adjoint $R$, or $L \dashv R$ (equivalently, that $R$ is right adjoint to $L$, or $R \vdash L$) precisely when for every $y$ in $\mathbb{D}$ and $x$ in $\mathbb{C}$, arrows $f : L(y) \to x$ in $\mathbb{C}$ and arrows $g : y \to R(x)$ in $\mathbb{D}$ match up in a one-to-one correspondence (or a bijection) denoted $\Phi$.
+
+
+
+
+
+
+
+$$
+\begin{array}{c}
+f : L(y) \to x \text{ in } \mathbb{C} \\
+\hline\hline
+g : y \to R(x) \text{ in } \mathbb{D}
+\end{array}
+$$
+
+
+
+
+
+
+
+Top to bottom reads $\Phi(f) = g$ and bottom to top reads $\Phi^{-1}(g) = f$.
+
+
+
+
+
+If we write $\text{Hom}_{\mathbb{C}}(L(y), x)$ for the collection of arrows from $L(y)$ to $x$ within the category $\mathbb{C}$, then $\Phi : \text{Hom}_{\mathbb{C}}(L(y), x) \overset{\sim}{\longrightarrow} \text{Hom}_{\mathbb{D}}(y, R(x))$ is a bijection.
+
+
+
+
+
+At the core philosophy of the adjunction, we realize that though $\mathbb{C}$ and $\mathbb{D}$ are <u>not</u> equal, and even though $L$ and $R$ do <u>not</u> undo each other, their perspectives on (category-theoretic) relationships are entirely equivalent. Explicitly, or a bit more explicitly, generating $L(y)$ from $y$ in $\mathbb{D}$ to meet up in the air with $x$ in $\mathbb{C}$ carries the same information as, and is thus equivalent to, stripping down $x$ in $\mathbb{C}$ to $R(x)$ to meet down on the ground with $y$ in $\mathbb{D}$. Because we have that what <u>cannot</u> be inverted at the (basic) level of objects, by virtue of objects being subject to the cages of their superior, overarching categories, it <u>can</u> be inverted, even becoming strictly invertible, at the level of relationships between objects (the very definition of an object, literally and figuratively), transcending the mere category ("the power of friendship" perhaps defeating the Yaldobaoth that is the "category").
+
+
+
+
+
+However, in order to properly expound the beauty of the adjoint functor relationship, we must show that it is invariant under arbitrary arrows, <u>we must show that this is natural</u> itself, as opposed to arbitrary or degenerate or whatever else is similar; that it is <u>universal</u>.
+
+
+
+
+
+Suppose $f : L(y) \to x$ in $\mathbb{C}$ and $p : x \to x'$ in $\mathbb{C}$ as well. Then we can do $p \circ f : L(y) \to x'$, and then apply $\Phi$ to $p \circ f$ into $\mathbb{D}$ (from $\mathbb{C}$): $\Phi(p \circ f) : y \to R(x')$. We could also translate with $\Phi$ into $\mathbb{D}$ first to get $\Phi(f) : y \to R(x)$ and then compose $R(p) : R(x) \to R(x')$ with $\Phi(f)$ to get $R(p) \circ \Phi(f) : y \to R(x')$. In both cases, we get that adjoint functors, via $\Phi$, are invariant under extra structure or extra relationship, so to speak. Explicitly, we have the commutativity condition: $\Phi(p \circ f) = R(p) \circ \Phi(f)$.
+
+
+
+
+
+Similarly, if there exists $q : y' \to y$, we have the dual commutativity condition: $\Phi(f \circ L(q)) = \Phi(f) \circ q$.
+
+
+
+
+
+Let us return to our two-way (logical deduction) bar.
+
+
+
+
+
+
+
+$$
+\begin{array}{c}
+f : L(y) \to x \text{ in } \mathbb{C} \\
+\hline\hline
+g : y \to R(x) \text{ in } \mathbb{D}
+\end{array}
+$$
+
+
+
+
+
+
+
+Observe that since it works for any $x$ (in $\mathbb{C}$) and any $y$ (in $\mathbb{D}$), we may try the two most obvious choices.
+
+
+
+
+
+
+
+$$
+1.\quad x \overset{\text{set}}{=} L(y) \leadsto
+\begin{array}{c}
+f : L(y) \to L(y) \text{ in } \mathbb{C} \\
+\hline\hline
+g : y \to R(L(y)) \text{ in } \mathbb{D}
+\end{array}
+\begin{array}{l}
+\text{ (trivially true)} \\
+\phantom{x}
+\end{array}
+$$
+
+
+
+
+
+
+
+The bottom begets a special arrow in $\mathbb{D}$ we call the "unit" denoted $\eta_y := \Phi(\text{id}_{L(y)}) : y \to R(L(y))$.
+
+
+
+
+
+
+
+$$
+2.\quad y \overset{\text{set}}{=} R(x) \leadsto
+\begin{array}{c}
+f : L(R(x)) \to x \text{ in } \mathbb{C} \\
+\hline\hline
+g : R(x) \to R(x) \text{ in } \mathbb{D}
+\end{array}
+\begin{array}{l}
+\phantom{x} \\
+\text{ (trivially true)}
+\end{array}
+$$
+
+
+
+
+
+
+
+The top begets a special arrow in $\mathbb{C}$ we call the "counit" denoted $\varepsilon_x := \Phi^{-1}(\text{id}_{R(x)}) : L(R(x)) \to x$.
+
+
+
+
+
+These arrows exist specifically because $L$ and $R$ <u>aren't</u> strict inverses, as previously understood.
+
+
+
+
+
+
+$y$ in $\mathbb{D}$ : raw, bare<br />
+$L(y)$ in $\mathbb{C}$ : free structure of $y$; the actualization of $y$'s potentiality; the $y$-crystal<br />
+$R(L(y))$ in $\mathbb{D}$ : the underlying components/parts of the $y$-crystal; the space containing all that $y$ could generate by way of $L(y)$
+
+
+
+
+
+
+$\eta_y : y \to R(L(y))$ takes $y$ to its place within the space it generated (past-tense, since we already have $L(y)$, as we can clearly see).
+
+
+
+
+
+
+$x$ in $\mathbb{C}$ : crystal<br />
+$R(x)$ in $\mathbb{D}$ : raw dust from crystal $x$<br />
+$L(R(x))$ in $\mathbb{C}$ : all possible generations from $x$-dust $R(x)$, but actualized
+
+
+
+
+
+
+$\varepsilon_x : L(R(x)) \to x$ reevaluates (cf. modus ponens) the free reconstruction $L(R(x))$ to the actual, original crystal $x$.
+
+
+
+
+
+Take some $f : L(y) \to x$ in $\mathbb{C}$. We immediately have that $f = f \circ \text{id}_{L(y)}$. Let us then use our naturality condition $\Phi(p \circ f_0) = R(p) \circ \Phi(f_0)$ and set $p \overset{\text{set}}{=} f$ and $f_0 \overset{\text{set}}{=} \text{id}_{L(y)}$.
+
+
+
+
+
+
+
+$$
+\begin{aligned}
+\leadsto \Phi(f) = \Phi(f \circ \text{id}_{L(y)}) &= R(f) \circ \Phi(\text{id}_{L(y)}), \text{ but} \\
+&= R(f) \circ \eta_y.
+\end{aligned}
+$$
+
+
+
+
+
+
+
+We also have that, given some $g : y \to R(x)$ in $\mathbb{D}$,
+
+
+
+
+
+
+
+$$
+\begin{aligned}
+\leadsto \Phi^{-1}(g) = \Phi^{-1}(\text{id}_{R(x)} \circ g) &= \Phi^{-1}(\text{id}_{R(x)}) \circ L(g), \text{ but} \\
+&= \varepsilon_x \circ L(g).
+\end{aligned}
+$$
+
+
+
+
+
+
+
+This shows us that we may simply use $\eta$ and $\varepsilon$ instead of $\Phi$, to perform our adjoint dance.
+
+
+
+
+
+
+
+$$
+\begin{aligned}
+\overbrace{f : L(y) \to x}^{\text{in } \mathbb{C}} &\xrightarrow{\quad R \quad} \overbrace{R(f) : R(L(y)) \to R(x)}^{\text{in } \mathbb{D}} \\
+&\overset{\eta_y \;:\; y \;\to\; R(L(y))}{\leadsto} y \xrightarrow{\eta_y} R(L(y)) \xrightarrow{R(f)} R(x).
+\end{aligned}
+$$
+
+
+
+
+
+
+
+
+
+$$
+\begin{aligned}
+\overbrace{g : y \to R(x)}^{\mathbb{D}} &\xrightarrow{\quad L \quad} \overbrace{L(g) : L(y) \to L(R(x))}^{\mathbb{C}} \\
+&\overset{\varepsilon_x \;:\; L(R(x)) \;\to\; x}{\leadsto} L(y) \xrightarrow{L(g)} L(R(x)) \xrightarrow{\varepsilon_x} x.
+\end{aligned}
+$$
+
+
+
+
+
+
+
+We finally have the so-called triangle/zig-zag identities. We simply take the previous two triple mappings that we got from applying $\eta_y$ and $\varepsilon_x$ to $R$ and $L$, respectively. We then, respectively, let $y \overset{\text{set}}{=} R(x)$ for the first triangle identity and let, similarly, $x \overset{\text{set}}{=} L(y)$ for the other triangle identity. (I do not believe there is some conventional order to the identities, but correct me if I'm wrong, I vehemently request.)
+
+
+
+
+
+
+
+$$
+\begin{aligned}
+(f : L(y) \to x) &\xrightarrow{R} (R(f) : R(L(y)) \to R(x)) \\
+&\overset{\eta_y \;:\; y \;\to\; R(L(y))}{\leadsto} y \xrightarrow{\eta_y} R(L(y)) \xrightarrow{R(f)} R(x) \\
+\text{the first identity: } &\overset{y \;\overset{\text{set}}{=}\; R(x)}{\leadsto} R(x) \xrightarrow{\eta_{R(x)}} R(L(R(x))) \xrightarrow{R(\varepsilon_x)} R(x) = \text{id}_{R(x)}
+\end{aligned}
+$$
+
+
+
+
+
+
+
+
+
+$$
+\begin{aligned}
+(g : y \to R(x)) &\xrightarrow{L} (L(g) : L(y) \to L(R(x))) \\
+&\overset{\varepsilon_x \;:\; L(R(x)) \;\to\; x}{\leadsto} L(y) \xrightarrow{L(g)} L(R(x)) \xrightarrow{\varepsilon_x} x \\
+\text{the other identity: } &\overset{x \;\overset{\text{set}}{=}\; L(y)}{\leadsto} L(y) \xrightarrow{L(\eta_y)} L(R(L(y))) \xrightarrow{\varepsilon_{L(y)}} L(y) = \text{id}_{L(y)}
+\end{aligned}
+$$
+
+
+
+
+
+
+
+We see that it forget structure from $x$ in $\mathbb{C}$ to $R(x)$ in $\mathbb{D}$, and embed it via [the unit] $\eta_{R(x)}$ into $R(L(R(x)))$, and immediately collapse this via $R(\varepsilon_x)$, we cancel out completely ($\text{id}_{R(x)}$). This is our first zig-zag identity.
+
+
+
+
+
+Likewise, if we freely construct $y$ in $\mathbb{D}$ to (or into) $L(y)$ in $\mathbb{C}$, inflate the structure once more via [the counit] $L(\eta_y)$ into $L(R(L(y)))$, and then immediate collapse (deflate) it via $\varepsilon_{L(y)}$, the inflation and deflation cancel themselves out completely. (This is at least obvious by our namesakes.)
+
+
+
+
+
+More succinctly, we have that
+
+
+
+<ul>
+  <li>$R(\varepsilon_x) \circ \eta_{R(x)} = \text{id}_{R(x)}$</li>
+  <li>$\varepsilon_{L(y)} \circ L(\eta_y) = \text{id}_{L(y)}$</li>
+</ul>
+
+
+
+One may be tempted to dub $R(\varepsilon_x)$ with $\eta_{R(x)}$ and $\varepsilon_{L(y)}$ with $L(\eta_y)$ as pairs of inverses. But as previously stated/realized, $L$ and $R$ do <u>not</u> undo each other.
+
+
+
+
+
+There does indeed exist two pairs of inverses here (good ear if you can hear the music), but 1) they are not the same pairs and 2) they are not the same type of usual inverses (the ones that would use $(-)^{-1}$ against each other). $(-)^{-1}$ is reserved for <u>strict</u> inveses; e.g., $u = v^{-1}$ or $u^{-1} = v$ when, say for some $A$ (object), $vu = \text{id}_A$ and for some $B$, $uv = \text{id}_B$. However, our inverses are one-sided ($R(\varepsilon_x) \circ \eta_{R(x)} = \text{id}_{R(x)}$, but $\eta_{R(x)} \circ R(\varepsilon_x) \neq \text{id}_{R(L(R(x)))}$ in general, since $R(L(R(x)))$ is larger than the bottleneck $R(x)$; perhaps cf. posets/Galois connections?); specifically, these pairs are section-retraction pairs. A section is a right inverse (cleanly embedding small objects into inflated objects) and a retraction is a left inverse (retracting larger inflated objects onto the smaller objects, undoing sections).
+
+
+
+
+
+
+
+$$
+\begin{aligned}
+\text{Explicitly, let } A &= \{0, 1\}, \\
+Y &:= \{*\}, \\
+L(Y) &:= Y \times A, \text{ and} \\
+R(X) &:= A \to X. \\
+&\text{[We are in }\mathbf{Set}\text{.]}
+\end{aligned}
+$$
+
+
+
+
+
+
+
+
+
+$$
+\begin{aligned}
+|L(Y)| &= |\underbrace{Y}_{1} \times \underbrace{A}_{2}| = 1 \times 2 = 2 \\
+|R(L(Y))| &= |\underbrace{A}_{|A| \;=\; 2} \to \underbrace{(Y \times A)}_{|Y \:\times\: A| \;=\; 2}| = 2^2 = 4 \\
+|L(R(L(Y)))| &= |\underbrace{(A \to (Y \times A))}_{\text{card} \;=\; 4} \times \underbrace{A}_{2}| = 4 \times 2 = 8
+\end{aligned}
+$$
+
+
+
+
+
+
+
+$\varepsilon_{L(Y)} \circ L(\eta_Y) : 2 \to 8 \to 2$. All injected elements from $A$ to return to themselves. This is thus $\text{id}_A$.
+
+
+
+
+
+$L(\eta_Y) \circ \varepsilon_{L(Y)} : 8 \to 2 \to 8$. $8$ elements bottlenecked into two elements and sent back to the $8$ element set; $6$ elements must collide, thus this cannot be $\text{id}_{L(R(L(Y)))}$.
+
+
+
+
+
+We have that $L(\eta_y) \circ \varepsilon_{L(y)} \neq \text{id}_{L(R(L(y)))}$ while $\varepsilon_{L(y)} \circ L(\eta_y) = \text{id}_{L(y)}$ (as per the triangle identity). If we perform the same dance with $R(\varepsilon_x)$ and $\eta_{R(x)}$, we will have that
+
+
+
+
+
+$R(\varepsilon_x) \circ \eta_{R(x)} = \text{id}_{R(x)}$ holds (by the triangle identity) while $\eta_{R(x)} \circ R(\varepsilon_x) \neq \text{id}_{R(L(R(x)))}$ (once again, by the bottleneck scenario previously described).
+
+
+
+
+
+By these equations, we have that $L(\eta_y)$ and $\eta_{R(x)}$ are sections (or right inverses; they sit on the right of their respective sides in order to produce an identity arrow) and that $\varepsilon_{L(y)}$ and $R(\varepsilon_x)$ are retractions (or left inverses; they sit on the left of their respective sides in order to produce an identity arrow).
+
+
+
+
+
+[Perhaps there is more to see? Ask for cohesion.]
+
+
+
+<hr style="border-color: currentcolor; border-image: none; border-style: solid none none; border-top: 2px solid currentColor; border-width: 2px medium medium; border: none; margin: 2em 0px;" />
+
+<h3>Errata and notes</h3>
+
+
+
+The above is transcribed verbatim from the original handwritten sheets (save for scribble corrections). A handful of slips, implicit steps, and small clarifications are collected below.
+
+
+
+<h3>Mathematical errata:</h3>
+<ul>
+  <li>In the second zig-zag explanation, I accidentally called $L(\eta_y)$ "[the counit]." Strictly speaking, $L(\eta_y)$ is the image of the <i>unit</i> $\eta_y$ under $L$; the counit is $\varepsilon_{L(y)}$ in the collapse right after.</li>
+  <li>In the $\mathbf{Set}$ example, I wrote that $\varepsilon_{L(Y)} \circ L(\eta_Y)$ is $\text{id}_A$. Strictly, its domain and codomain are $L(Y) = \{*\} \times A$, so it is $\text{id}_{L(Y)}$ (canonically isomorphic to $\text{id}_A$, of course, since $Y$ is a singleton).</li>
+</ul>
+
+<h3>Notes and clarifications:</h3>
+<ul>
+  <li>In the composition axiom, $h : C \to D$ shows up in $h \circ (g \circ f) = (h \circ g) \circ f$ without being typed beforehand. Likewise, $R(p_2 \circ p_1) = R(p_2) \circ R(p_1)$ implicitly assumes composable arrows $p_1 : x \to x'$ and $p_2 : x' \to x''$ (and that $R$ is covariant).</li>
+  <li>In the long parenthetical about respect, I listed preserving composition, associativity, and identities; formally, preserving composition and identities suffices, since associativity is already in the target category $\mathbb{D}$.</li>
+  <li>Saying "$R$ is not injective, nor surjective" leans on set-theoretic intuition just to get across that $R$ is not invertible. Categorically, the proper notions are <i>faithful</i>, <i>full</i>, and <i>essentially surjective</i> (and plenty of forgetful functors, such as $\mathbf{Grp} \to \mathbf{Set}$, are in fact faithful).</li>
+  <li>Writing $\text{Hom}_{\mathbb{C}}(L(y), x)$ with a bijection $\Phi$ assumes our categories are locally small, and an adjunction properly requires $\Phi$ to be natural in both $x$ and $y$ (which does not enter until two pages later).</li>
+  <li>"The definition of adjoint functors is on the following page" is leftover from the original paper sheets.</li>
+  <li>In the deduction bars for $\eta_y$ and $\varepsilon_x$, "(trivially true)" refers specifically to picking the identity arrows $f := \text{id}_{L(y)}$ and $g := \text{id}_{R(x)}$, not arbitrary endomorphisms.</li>
+  <li>The step $\Phi^{-1}(\text{id}_{R(x)} \circ g) = \Phi^{-1}(\text{id}_{R(x)}) \circ L(g)$ uses the dual naturality condition for the inverse, $\Phi^{-1}(g_0 \circ q) = \Phi^{-1}(g_0) \circ L(q)$, which follows directly from $\Phi(f \circ L(q)) = \Phi(f) \circ q$.</li>
+  <li>When deriving the first triangle identity, setting $y \overset{\text{set}}{=} R(x)$ also substitutes $f := \varepsilon_x$ (so that $\Phi(\varepsilon_x) = \text{id}_{R(x)}$). Similarly, the second sets $x \overset{\text{set}}{=} L(y)$ alongside $g := \eta_y$ (so $\Phi^{-1}(\eta_y) = \text{id}_{L(y)}$).</li>
+  <li>On the order of the triangle identities: there really is no strict convention, though it is common to list $\varepsilon_{L(y)} \circ L(\eta_y) = \text{id}_{L(y)}$ before $R(\varepsilon_x) \circ \eta_{R(x)} = \text{id}_{R(x)}$ so they mirror the left-to-right order of $L \dashv R$.</li>
+  <li>Regarding the offhand comparison to posets/Galois connections: in a poset, hom-sets have at most one arrow, so the triangle identities collapse into idempotence, $R(L(R(x))) = R(x)$ and $L(R(L(y))) = L(y)$. The strict size inflation in the bottleneck argument only shows up in non-thin categories like $\mathbf{Set}$.</li>
+  <li>On the counting in $L(\eta_Y) \circ \varepsilon_{L(Y)} : 8 \to 2 \to 8$: factoring through a $2$-element set caps the image at size $\leq 2$, so $\geq 6$ elements of the $8$-element codomain are missed and everything collapses into $\leq 2$ fibers; either way, it cannot equal $\text{id}_{L(R(L(Y)))}$.</li>
+  <li>The object labels change from uppercase $X, Y$ in the $\mathbf{Set}$ example to lowercase $x, y$ on the final page, sorry</li>
+</ul>
+
+<h3>Typos:</h3>
+
+
+A few minor pen slips left as-is in the transcription: "rules ... is as follows" (should be "are"); "to all objects" ("for all objects"); the doubled "we we require"; "objects very" (missing apostrophe); the stray comma in "Since, an object"; "left adjoint $R$" (missing "to"); "Yaldobaoth" (conventionally "Yaldabaoth"); "it forget structure" ("if we forget structure") and "immediate collapse" ("immediately collapse"); "does indeed exist two pairs" ("do indeed exist") and "strict inveses" ("strict inverses"); and the stray "to" in "elements from $A$ to return to themselves."
+
