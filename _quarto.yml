@@ -6,7 +6,7 @@ project:
 
 website:
   title: "power components"
-  site-url: "https://github.io"
+  site-url: "https://kaihsagort.github.io"
   navbar: false
   search: false
 
@@ -19,6 +19,9 @@ format:
     max-width: 50em
     html-math-method: mathjax
     toc: false
+    include-in-header:
+      - text: |
+          <meta name="google-site-verification" content="1Obm7NFWLE2_yjTnWXgQ_L2qI-bCRElCTHbTCsLqKhs" />
     include-before-body:
       - text: |
           <div class="top-bar">
