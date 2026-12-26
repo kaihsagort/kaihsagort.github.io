@@ -4,6 +4,13 @@ project:
   resources:
     - lower-management.pdf
 
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - lower-management.pdf
+    - robots.txt
+
 website:
   title: "power components"
   site-url: "https://kaihsagort.github.io"
