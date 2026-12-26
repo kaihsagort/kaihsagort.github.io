@@ -8,8 +8,12 @@ project:
 
 website:
   title: "power components"
-  site-url: "https://kaihsagort.github.io"
-  navbar: false
+  navbar:
+    left:
+      - text: "lower management"
+        href: /lower-management.pdf
+      - text: "map"
+        href: /map/
   search: false
 
 format:
