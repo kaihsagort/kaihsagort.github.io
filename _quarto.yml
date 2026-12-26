@@ -21,7 +21,7 @@ format:
     toc: false
     include-in-header:
       - text: |
-          <meta name="google-site-verification" content="1Obm7NFWLE2_yjTnWXgQ_L2qI-bCRElCTHbTCsLqKhs" />
+          <meta name="google-site-verification" content="10bm7NFWLE2_yjTnWXgQ_L2qI-bCRElCTHbTCsLqKhs" />
     include-before-body:
       - text: |
           <div class="top-bar">
