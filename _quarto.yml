@@ -19,9 +19,6 @@ format:
     max-width: 50em
     html-math-method: mathjax
     toc: false
-    include-in-header:
-      - text: |
-          <meta name="robots" content="noindex, nofollow">
     include-before-body:
       - text: |
           <div class="top-bar">
