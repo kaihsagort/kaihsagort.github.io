@@ -10,11 +10,6 @@ html, body {
 
 body {
   margin: 12px 16px;
-  max-width: none;
-}
-
-/* Keep prose inside individual articles readable while directory stays full-width */
-p, blockquote, mjx-container {
   max-width: 50em;
 }
 
