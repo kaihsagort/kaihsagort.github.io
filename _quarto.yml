@@ -46,10 +46,20 @@ format:
 
             var index = null;
             var loading = null;
-            var extras = [
-              { title: "lower-management.pdf", section: "", text: "lower management book pdf", href: "/lower-management.pdf" },
-              { title: "map", section: "", text: "lower management knowledge graph", href: "/map/" }
-            ];
+            var lmEntry = {
+              title: "lower-management.pdf",
+              section: "",
+              text: "lower management book treatise pdf",
+              href: "/lower-management.pdf",
+              kind: "lm"
+            };
+            var mapEntry = {
+              title: "map",
+              section: "",
+              text: "lower management knowledge graph index",
+              href: "/map/",
+              kind: "map-self"
+            };
 
             function normHref(h) {
               if (!h) return "/";
@@ -57,11 +67,14 @@ format:
               return "/" + h;
             }
 
-            function loadIndex() {
-              if (index) return Promise.resolve(index);
-              if (loading) return loading;
+            function classifyHref(href) {
+              if (href === "/lower-management.pdf") return "lm";
+              if (href === "/map/" || href === "/map/index.html") return "map-self";
+              return "post";
+            }
 
-              loading = fetch("/search.json")
+            function loadSiteItems() {
+              return fetch("/search.json")
                 .then(function (r) {
                   if (!r.ok) throw new Error("no search.json");
                   return r.json();
@@ -77,11 +90,12 @@ format:
                       title: (item.title || "").trim() || href,
                       section: (item.section || "").trim(),
                       text: (item.text || "").replace(/\s+/g, " ").trim(),
-                      href: href
+                      href: href,
+                      kind: classifyHref(href)
                     });
                   }
-                  index = items.concat(extras);
-                  return index;
+                  items.push(lmEntry, mapEntry);
+                  return items;
                 })
                 .catch(function () {
                   return fetch("/")
@@ -90,24 +104,65 @@ format:
                       var doc = new DOMParser().parseFromString(html, "text/html");
                       var links = doc.querySelectorAll("pre.dir-index a");
                       var items = [];
+                      var hasLm = false;
+                      var hasMap = false;
                       for (var i = 0; i < links.length; i++) {
+                        var href = normHref(links[i].getAttribute("href"));
+                        var kind = classifyHref(href);
+                        if (kind === "lm") hasLm = true;
+                        if (kind === "map-self") hasMap = true;
                         items.push({
                           title: (links[i].textContent || "").trim(),
                           section: "",
-                          text: "",
-                          href: normHref(links[i].getAttribute("href"))
+                          text: kind === "lm" ? lmEntry.text : "",
+                          href: href,
+                          kind: kind
                         });
                       }
-                      items.push(extras[1]);
-                      index = items;
-                      return index;
+                      if (!hasLm) items.push(lmEntry);
+                      if (!hasMap) items.push(mapEntry);
+                      return items;
                     })
                     .catch(function () {
-                      index = extras.slice();
-                      return index;
+                      return [lmEntry, mapEntry];
                     });
                 });
+            }
 
+            function loadMapNodes() {
+              return fetch("/map/")
+                .then(function (r) {
+                  if (!r.ok) throw new Error("no map");
+                  return r.text();
+                })
+                .then(function (html) {
+                  var doc = new DOMParser().parseFromString(html, "text/html");
+                  var el = doc.getElementById("graph-data");
+                  if (!el) return [];
+                  var data = JSON.parse(el.textContent);
+                  if (!data || !Array.isArray(data.nodes)) return [];
+                  return data.nodes.map(function (n) {
+                    return {
+                      title: n.label,
+                      section: "",
+                      text: [n.desc || "", n.chapters || "", n.type || ""].join(" ").trim(),
+                      href: "/map/?node=" + encodeURIComponent(n.id),
+                      kind: "map"
+                    };
+                  });
+                })
+                .catch(function () {
+                  return [];
+                });
+            }
+
+            function loadIndex() {
+              if (index) return Promise.resolve(index);
+              if (loading) return loading;
+              loading = Promise.all([loadSiteItems(), loadMapNodes()]).then(function (parts) {
+                index = parts[0].concat(parts[1]);
+                return index;
+              });
               return loading;
             }
 
@@ -126,6 +181,13 @@ format:
               return out;
             }
 
+            function tagInfo(kind) {
+              if (kind === "lm") return { text: "LM", sf: true };
+              if (kind === "map-self") return { text: "M", sf: true };
+              if (kind === "map") return { text: "map", sf: false };
+              return { text: "post", sf: false };
+            }
+
             function render(query) {
               var q = query.trim().toLowerCase();
               if (!q) {
@@ -141,7 +203,8 @@ format:
 
                 for (var i = 0; i < items.length; i++) {
                   var it = items[i];
-                  var hay = (it.title + " " + it.section + " " + it.text).toLowerCase();
+                  var titleLow = it.title.toLowerCase();
+                  var hay = (titleLow + " " + it.section.toLowerCase() + " " + it.text.toLowerCase());
                   var ok = true;
                   for (var j = 0; j < terms.length; j++) {
                     if (hay.indexOf(terms[j]) === -1) {
@@ -151,20 +214,37 @@ format:
                   }
                   if (!ok) continue;
 
-                  var key = it.href.split("#")[0];
-                  var score = it.title.toLowerCase().indexOf(q) !== -1 ? 2 : 1;
+                  var score = 1;
+                  if (titleLow === q || titleLow.indexOf(q) === 0) score = 4;
+                  else if (titleLow.indexOf(q) !== -1) score = 3;
+                  else {
+                    var allInTitle = true;
+                    for (var t = 0; t < terms.length; t++) {
+                      if (titleLow.indexOf(terms[t]) === -1) {
+                        allInTitle = false;
+                        break;
+                      }
+                    }
+                    if (allInTitle) score = 2;
+                  }
+
+                  var key = it.kind + ":" + it.href.split("#")[0];
                   if (!seen[key] || score > seen[key].score) {
                     seen[key] = { item: it, score: score };
                   }
                 }
 
+                var kindRank = { "lm": 3, "map-self": 3, "post": 2, "map": 1 };
                 for (var k in seen) {
                   if (Object.prototype.hasOwnProperty.call(seen, k)) {
                     hits.push(seen[k]);
                   }
                 }
-                hits.sort(function (a, b) { return b.score - a.score; });
-                hits = hits.slice(0, 8);
+                hits.sort(function (a, b) {
+                  if (b.score !== a.score) return b.score - a.score;
+                  return (kindRank[b.item.kind] || 0) - (kindRank[a.item.kind] || 0);
+                });
+                hits = hits.slice(0, 12);
 
                 box.textContent = "";
                 if (!hits.length) {
@@ -178,19 +258,32 @@ format:
                     var row = document.createElement("div");
                     row.className = "sr-item";
 
+                    var top = document.createElement("div");
+                    top.className = "sr-row";
+
                     var a = document.createElement("a");
                     a.href = h.href;
                     a.textContent = h.section && h.section !== h.title
                       ? h.title + " / " + h.section
                       : h.title;
-                    row.appendChild(a);
+                    top.appendChild(a);
 
-                    var snip = snippet(h.text, terms);
-                    if (snip) {
-                      var s = document.createElement("div");
-                      s.className = "sr-snip";
-                      s.textContent = snip;
-                      row.appendChild(s);
+                    var info = tagInfo(h.kind);
+                    var tag = document.createElement("span");
+                    tag.className = info.sf ? "sr-tag sr-sf" : "sr-tag";
+                    tag.textContent = info.text;
+                    top.appendChild(tag);
+
+                    row.appendChild(top);
+
+                    if (hits[m].score === 1 && h.text) {
+                      var snip = snippet(h.text, terms);
+                      if (snip) {
+                        var s = document.createElement("div");
+                        s.className = "sr-snip";
+                        s.textContent = snip;
+                        row.appendChild(s);
+                      }
                     }
                     box.appendChild(row);
                   }
