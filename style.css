@@ -1,4 +1,4 @@
-html {
+html, body {
   background-color: #000000;
   color: #cccccc;
   font-family: serif;
@@ -7,9 +7,16 @@ html {
 }
 
 body {
-  max-width: 46em;
-  margin: 2em auto;
-  padding: 0 1em;
+  max-width: 48em;
+  margin: 1.5em;
+  padding: 0;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0 0 0.5em 0;
 }
 
 a:link {
@@ -34,7 +41,6 @@ mjx-container[display="true"] {
   overflow-y: hidden;
 }
 
-/* Force any leftover Blogger inline Verdana/Helvetica spans back to default serif */
 span[style*="font-family"] {
   font-family: inherit !important;
 }
