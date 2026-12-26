@@ -8,13 +8,18 @@ project:
 
 website:
   title: "power components"
+  search:
+    location: navbar
+    type: textbox
   navbar:
     left:
       - text: "lower management"
         href: /lower-management.pdf
       - text: "map"
         href: /map/
-  search: false
+
+language:
+  search-text-placeholder: "search..."
 
 format:
   html:
