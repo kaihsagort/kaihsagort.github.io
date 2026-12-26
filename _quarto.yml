@@ -16,12 +16,6 @@ format:
     theme: none
     highlight-style: none
     css: style.css
-    format:
-  html:
-    minimal: true
-    theme: none
-    highlight-style: none
-    css: style.css
     max-width: 50em
     html-math-method: mathjax
     toc: false
