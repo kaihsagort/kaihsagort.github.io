@@ -23,6 +23,10 @@ a:link {
   color: #88aaff;
 }
 
+a, a:hover {
+  cursor: default;
+}
+
 a:visited {
   color: #bb99ff;
 }
