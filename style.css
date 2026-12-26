@@ -1,4 +1,4 @@
-html, body {
+html {
   background-color: #000000;
   color: #cccccc;
   font-family: serif !important;
@@ -9,9 +9,21 @@ html, body {
 }
 
 body {
-  margin: 12px 16px;
-  max-width: 50em;
+  background-color: #000000;
+  color: #cccccc;
+  font-family: serif !important;
+  margin: 12px 16px !important;
+  padding: 0 !important;
+  width: auto !important;
+  max-width: 50em !important;
 }
+
+/* Force every post wrapper, div, list, and paragraph inside body to stay within 50em */
+body * {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
 
 .top-bar {
   display: flex;
