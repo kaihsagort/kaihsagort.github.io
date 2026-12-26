@@ -8,18 +8,7 @@ project:
 
 website:
   title: "power components"
-  search:
-    location: navbar
-    type: textbox
-  navbar:
-    left:
-      - text: "lower management"
-        href: /lower-management.pdf
-      - text: "map"
-        href: /map/
-
-language:
-  search-text-placeholder: "search..."
+  search: true
 
 format:
   html:
@@ -36,7 +25,204 @@ format:
     include-before-body:
       - text: |
           <div class="top-bar">
-            <a href="/">power components</a>
-            <a href="/lower-management.pdf">lower management</a>
+            <div class="top-links">
+              <a href="/">power components</a>
+              <a href="/lower-management.pdf">lower management</a>
+              <a href="/map/">map</a>
+            </div>
+            <div class="top-search">
+              <input id="site-search" type="text" placeholder="search..." autocomplete="off" spellcheck="false" />
+              <div id="site-search-results" hidden></div>
+            </div>
           </div>
           <hr>
+    include-after-body:
+      - text: |
+          <script>
+          (function () {
+            var input = document.getElementById("site-search");
+            var box = document.getElementById("site-search-results");
+            if (!input || !box) return;
+
+            var index = null;
+            var loading = null;
+            var extras = [
+              { title: "lower-management.pdf", section: "", text: "lower management book pdf", href: "/lower-management.pdf" },
+              { title: "map", section: "", text: "lower management knowledge graph", href: "/map/" }
+            ];
+
+            function normHref(h) {
+              if (!h) return "/";
+              if (/^https?:\/\//.test(h) || h.charAt(0) === "/") return h;
+              return "/" + h;
+            }
+
+            function loadIndex() {
+              if (index) return Promise.resolve(index);
+              if (loading) return loading;
+
+              loading = fetch("/search.json")
+                .then(function (r) {
+                  if (!r.ok) throw new Error("no search.json");
+                  return r.json();
+                })
+                .then(function (data) {
+                  if (!Array.isArray(data) || !data.length) throw new Error("empty");
+                  var items = [];
+                  for (var i = 0; i < data.length; i++) {
+                    var item = data[i];
+                    var href = normHref(item.href);
+                    if (href === "/" || href === "/index.html") continue;
+                    items.push({
+                      title: (item.title || "").trim() || href,
+                      section: (item.section || "").trim(),
+                      text: (item.text || "").replace(/\s+/g, " ").trim(),
+                      href: href
+                    });
+                  }
+                  index = items.concat(extras);
+                  return index;
+                })
+                .catch(function () {
+                  return fetch("/")
+                    .then(function (r) { return r.text(); })
+                    .then(function (html) {
+                      var doc = new DOMParser().parseFromString(html, "text/html");
+                      var links = doc.querySelectorAll("pre.dir-index a");
+                      var items = [];
+                      for (var i = 0; i < links.length; i++) {
+                        items.push({
+                          title: (links[i].textContent || "").trim(),
+                          section: "",
+                          text: "",
+                          href: normHref(links[i].getAttribute("href"))
+                        });
+                      }
+                      items.push(extras[1]);
+                      index = items;
+                      return index;
+                    })
+                    .catch(function () {
+                      index = extras.slice();
+                      return index;
+                    });
+                });
+
+              return loading;
+            }
+
+            function snippet(text, terms) {
+              if (!text) return "";
+              var low = text.toLowerCase();
+              var pos = -1;
+              for (var i = 0; i < terms.length; i++) {
+                var p = low.indexOf(terms[i]);
+                if (p !== -1 && (pos === -1 || p < pos)) pos = p;
+              }
+              var start = pos > 35 ? pos - 35 : 0;
+              var out = text.slice(start, start + 110).trim();
+              if (start > 0) out = "..." + out;
+              if (start + 110 < text.length) out = out + "...";
+              return out;
+            }
+
+            function render(query) {
+              var q = query.trim().toLowerCase();
+              if (!q) {
+                box.hidden = true;
+                box.textContent = "";
+                return;
+              }
+
+              loadIndex().then(function (items) {
+                var terms = q.split(/\s+/).filter(Boolean);
+                var seen = {};
+                var hits = [];
+
+                for (var i = 0; i < items.length; i++) {
+                  var it = items[i];
+                  var hay = (it.title + " " + it.section + " " + it.text).toLowerCase();
+                  var ok = true;
+                  for (var j = 0; j < terms.length; j++) {
+                    if (hay.indexOf(terms[j]) === -1) {
+                      ok = false;
+                      break;
+                    }
+                  }
+                  if (!ok) continue;
+
+                  var key = it.href.split("#")[0];
+                  var score = it.title.toLowerCase().indexOf(q) !== -1 ? 2 : 1;
+                  if (!seen[key] || score > seen[key].score) {
+                    seen[key] = { item: it, score: score };
+                  }
+                }
+
+                for (var k in seen) {
+                  if (Object.prototype.hasOwnProperty.call(seen, k)) {
+                    hits.push(seen[k]);
+                  }
+                }
+                hits.sort(function (a, b) { return b.score - a.score; });
+                hits = hits.slice(0, 8);
+
+                box.textContent = "";
+                if (!hits.length) {
+                  var empty = document.createElement("div");
+                  empty.className = "sr-empty";
+                  empty.textContent = "no matches";
+                  box.appendChild(empty);
+                } else {
+                  for (var m = 0; m < hits.length; m++) {
+                    var h = hits[m].item;
+                    var row = document.createElement("div");
+                    row.className = "sr-item";
+
+                    var a = document.createElement("a");
+                    a.href = h.href;
+                    a.textContent = h.section && h.section !== h.title
+                      ? h.title + " / " + h.section
+                      : h.title;
+                    row.appendChild(a);
+
+                    var snip = snippet(h.text, terms);
+                    if (snip) {
+                      var s = document.createElement("div");
+                      s.className = "sr-snip";
+                      s.textContent = snip;
+                      row.appendChild(s);
+                    }
+                    box.appendChild(row);
+                  }
+                }
+                box.hidden = false;
+              });
+            }
+
+            input.addEventListener("focus", function () { loadIndex(); });
+            input.addEventListener("input", function () { render(input.value); });
+
+            input.addEventListener("keydown", function (e) {
+              if (e.key === "Escape") {
+                input.value = "";
+                box.hidden = true;
+                input.blur();
+              } else if (e.key === "Enter") {
+                var first = box.querySelector("a");
+                if (first) window.location.href = first.href;
+              }
+            });
+
+            document.addEventListener("keydown", function (e) {
+              if (e.key === "/" && document.activeElement !== input &&
+                  !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+                e.preventDefault();
+                input.focus();
+              }
+            });
+
+            document.addEventListener("click", function (e) {
+              if (!e.target.closest(".top-search")) box.hidden = true;
+            });
+          })();
+          </script>
