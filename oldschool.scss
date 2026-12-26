@@ -1,0 +1,142 @@
+/*-- scss:defaults --*/
+$web-font-path: "";
+
+// Flat, zero-glare inverted paper palette
+$body-bg: #0d0d0d;
+$body-color: #cccccc;
+$headings-color: #e2e2e2;
+$link-color: #a8b5c2;
+$link-hover-color: #ffffff;
+$border-color: #242424;
+
+$navbar-bg: #0d0d0d;
+$navbar-fg: #888888;
+$navbar-hl: #d4d4d4;
+
+$code-bg: #141414;
+$code-color: #c4c4c4;
+
+// Authentic TeX / Computer Modern typography
+$font-family-sans-serif: "Latin Modern Roman", "Computer Modern", "Times New Roman", Times, serif;
+$headings-font-family: "Latin Modern Roman", "Computer Modern", "Times New Roman", Times, serif;
+$font-family-monospace: "Latin Modern Mono", "Courier New", Courier, monospace;
+
+$font-size-base: 1.12rem;
+$line-height-base: 1.62;
+$headings-font-weight: 700;
+
+/*-- scss:rules --*/
+@import url("https://cdn.jsdelivr.net/gh/sugina-dev/latin-modern-web@1.0.1/style/latinmodern-roman.css");
+@import url("https://cdn.jsdelivr.net/gh/sugina-dev/latin-modern-web@1.0.1/style/latinmodern-mono.css");
+
+// Ultra-minimal plain-text top bar (no shadows, no badges, no icons)
+.navbar {
+  border-bottom: 1px solid #1f1f1f;
+  box-shadow: none !important;
+  padding: 0.45rem 0;
+  font-family: "Latin Modern Mono", monospace;
+  font-size: 0.85rem;
+}
+
+.navbar-brand {
+  font-family: "Latin Modern Mono", monospace;
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: #b0b0b0 !important;
+}
+
+// Narrow 65ch TeX monograph measure & justified academic body prose
+main.content {
+  max-width: 660px;
+  text-align: justify;
+  hyphens: auto;
+}
+
+// Keep headings, lists, and equations left/center aligned (never awkwardly justified)
+h1, h2, h3, h4, ul, ol, table, .quarto-listing {
+  text-align: left;
+  hyphens: none;
+}
+
+// Old-school dotted/hairline underlines instead of loud colored links
+main.content a {
+  text-decoration: underline;
+  text-decoration-color: #4a4a4a;
+  text-underline-offset: 3px;
+}
+
+main.content a:hover {
+  text-decoration-color: #cccccc;
+}
+
+// Quiet, stripped-down metadata & brackets instead of modern pill badges
+.quarto-title-meta-heading {
+  display: none !important;
+}
+
+.quarto-title-meta-contents {
+  font-family: "Latin Modern Mono", monospace;
+  font-size: 0.8rem;
+  color: #777777 !important;
+}
+
+.quarto-category {
+  border: none !important;
+  background: transparent !important;
+  color: #777777 !important;
+  font-family: "Latin Modern Mono", monospace;
+  font-size: 0.74rem !important;
+  padding: 0 0.35rem 0 0 !important;
+  text-transform: lowercase !important;
+}
+
+.quarto-category::before { content: "["; }
+.quarto-category::after  { content: "]"; }
+
+// Old-school plain directory table on the homepage
+.quarto-listing-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 1rem;
+}
+
+.quarto-listing-table thead {
+  display: none; // Hide loud table headers ("Date / Title") for pure index look
+}
+
+.quarto-listing-table td {
+  border: none !important;
+  border-bottom: 1px dotted #1f1f1f !important;
+  padding: 0.45rem 0.25rem !important;
+}
+
+.listing-date {
+  font-family: "Latin Modern Mono", monospace;
+  font-size: 0.82rem;
+  color: #777777;
+  white-space: nowrap;
+  width: 120px;
+}
+
+// Subtle sidebar TOC
+#TOC {
+  font-size: 0.85rem;
+  border-left: 1px solid #1f1f1f;
+}
+
+hr {
+  border-top: 1px solid #242424 !important;
+  opacity: 1;
+}
+
+// Clean scroll for wide commutative diagrams & strip leftover Blogger fonts
+mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.4em 0;
+}
+
+.content span[style*="font-family"] {
+  font-family: inherit !important;
+}
