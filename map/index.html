@@ -3,214 +3,272 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>lower management / map</title>
+  <title>Index of /map/</title>
   <script src="https://unpkg.com/cytoscape@3.29.2/dist/cytoscape.min.js"></script>
   <style>
     :root {
-      --green: #125230;
-      --bg: #ffffff;
-      --ink: #161616;
-      --muted: #6e6e6e;
-      --line: #d4d4d4;
+      --bg: #000000;
+      --fg: #c8c8c8;
+      --fg-bright: #efefef;
+      --muted: #666666;
+      --dim: #383838;
+      --rule: #222222;
+      --accent: #125230;
+      --accent-line: #4f946b;
+      --font: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: Georgia, "Times New Roman", serif;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
       background: var(--bg);
-      color: var(--ink);
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
+      color: var(--fg);
+      font-family: var(--font);
+      font-size: 12px;
+      line-height: 1.45;
       overflow: hidden;
+      -webkit-font-smoothing: antialiased;
     }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 9px 14px;
-      border-bottom: 1px solid var(--line);
-      background: var(--bg);
-      z-index: 10;
-    }
-    header h1 {
-      font-size: 14px;
-      font-weight: 400;
-      letter-spacing: 0.01em;
-    }
-    header h1 a {
-      color: var(--ink);
+
+    a {
+      color: inherit;
       text-decoration: none;
     }
-    header h1 a:hover { color: var(--green); }
-    header h1 span {
-      color: var(--muted);
-      margin-left: 6px;
-      font-size: 12px;
+    a:hover {
+      color: var(--fg-bright);
+      text-decoration: underline;
     }
-    .controls {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-    #search {
-      font-family: Georgia, serif;
-      font-size: 12px;
-      padding: 3px 6px;
-      width: 145px;
-      color: var(--ink);
-      background: transparent;
-      border: none;
-      border-bottom: 1px solid var(--line);
-      outline: none;
-    }
-    #search:focus { border-bottom-color: var(--green); }
-    #search::placeholder { color: #9a9a9a; }
-    button {
-      font-family: Georgia, serif;
-      font-size: 12px;
-      padding: 3px 8px;
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--line);
-      cursor: pointer;
-    }
-    button:hover { color: var(--ink); border-color: var(--ink); }
-    button.active { color: var(--green); border-color: var(--green); }
 
     #workspace {
-      flex: 1;
-      position: relative;
+      width: 100%;
+      height: 100%;
       display: flex;
-      min-height: 0;
+      position: relative;
     }
-    #cy {
+
+    #stage {
       flex: 1;
+      height: 100%;
+      min-width: 0;
+      position: relative;
+    }
+
+    #cy {
+      width: 100%;
       height: 100%;
       background: var(--bg);
     }
 
-    #filters {
+    /* top-left apache index header */
+    #idx-head {
       position: absolute;
-      bottom: 12px;
-      left: 12px;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid var(--line);
-      padding: 6px 10px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      max-width: 540px;
-      z-index: 9;
+      top: 14px;
+      left: 16px;
+      z-index: 10;
+      pointer-events: none;
     }
-    #filters label {
-      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-      font-size: 11px;
+    #idx-head > * {
+      pointer-events: auto;
+    }
+    .idx-title {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--fg-bright);
+      letter-spacing: 0.01em;
+    }
+    .idx-meta {
+      margin-top: 2px;
+      font-size: 10.5px;
       color: var(--muted);
       display: flex;
+      gap: 12px;
+      align-items: baseline;
+    }
+
+    /* top-right minimal controls */
+    #controls {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      z-index: 10;
+      display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    #search {
+      font-family: var(--font);
+      font-size: 11px;
+      width: 120px;
+      padding: 1px 2px;
+      color: var(--fg-bright);
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--rule);
+      outline: none;
+    }
+    #search:focus {
+      border-bottom-color: var(--fg);
+    }
+    #search::placeholder {
+      color: #4a4a4a;
+    }
+    .ctl {
+      font-family: var(--font);
+      font-size: 11px;
+      color: var(--muted);
+      background: transparent;
+      border: none;
+      padding: 0;
       cursor: pointer;
     }
-    #filters label:hover { color: var(--ink); }
-    #filters input { accent-color: var(--green); }
+    .ctl:hover {
+      color: var(--fg-bright);
+      text-decoration: underline;
+    }
+    .ctl.on {
+      color: var(--fg);
+    }
 
+    /* bottom-left category toggles */
+    #filters {
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      max-width: calc(100% - 32px);
+      font-size: 10.5px;
+    }
+    .flt {
+      font-family: var(--font);
+      font-size: 10.5px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: var(--fg);
+      cursor: pointer;
+    }
+    .flt:hover {
+      color: var(--fg-bright);
+      text-decoration: underline;
+    }
+    .flt.off {
+      color: var(--dim);
+      text-decoration: line-through;
+    }
+
+    /* right marginalia panel */
     #panel {
       width: 300px;
-      border-left: 1px solid var(--line);
-      padding: 16px;
+      height: 100%;
       background: var(--bg);
+      border-left: 1px solid var(--rule);
+      padding: 16px;
       overflow-y: auto;
       display: none;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
+      z-index: 15;
+      flex-shrink: 0;
     }
-    #panel.open { display: flex; }
-    .panel-top {
+    #panel.open {
+      display: flex;
+    }
+    .panel-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      font-size: 10.5px;
+      color: var(--muted);
       gap: 8px;
     }
-    #panel .meta {
-      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-      font-size: 11px;
-      color: var(--muted);
-    }
-    #panel h2 {
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 1.3;
-      margin-top: 2px;
-    }
-    #panel p {
+    #p-title {
       font-size: 13px;
-      line-height: 1.55;
-      color: #2a2a2a;
+      font-weight: 400;
+      color: var(--fg-bright);
     }
-    #panel a.resource {
-      margin-top: 4px;
-      display: inline-block;
-      font-size: 12px;
-      color: var(--green);
-      text-decoration: none;
-      border-bottom: 1px solid var(--green);
+    #p-desc {
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: var(--fg);
+    }
+    #p-link {
+      font-size: 11px;
+      color: var(--accent-line);
+      word-break: break-all;
       align-self: flex-start;
     }
-    #panel a.resource:hover { opacity: 0.7; }
-    #close-panel {
-      font-size: 11px;
-      padding: 1px 6px;
-      border-color: transparent;
+    #p-link:hover {
+      color: var(--fg-bright);
     }
-    #close-panel:hover { border-color: var(--line); }
 
     @media (max-width: 720px) {
-      #search { width: 100px; }
+      #idx-head { top: 10px; left: 12px; }
+      #controls { top: 10px; right: 12px; gap: 8px; }
+      #search { width: 82px; }
+      #filters { bottom: 10px; left: 12px; gap: 8px; }
       #panel {
         position: absolute;
         left: 0;
         right: 0;
         bottom: 0;
         width: 100%;
-        max-height: 45vh;
+        height: auto;
+        max-height: 44vh;
         border-left: none;
-        border-top: 1px solid var(--line);
-        z-index: 12;
+        border-top: 1px solid var(--rule);
       }
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1><a href="/">lower management</a> <span>/ map</span></h1>
-    <div class="controls">
-      <input id="search" type="text" placeholder="find..." autocomplete="off" />
-      <button id="btn-fit">fit</button>
-      <button id="btn-labels" class="active">labels</button>
-    </div>
-  </header>
-
   <div id="workspace">
-    <div id="cy"></div>
+    <div id="stage">
+      <div id="cy"></div>
 
-    <div id="filters">
-      <label><input type="checkbox" value="hub" checked /> core</label>
-      <label><input type="checkbox" value="thinker" checked /> thinkers</label>
-      <label><input type="checkbox" value="text" checked /> texts</label>
-      <label><input type="checkbox" value="system" checked /> math / logic</label>
-      <label><input type="checkbox" value="philosophy" checked /> philosophy</label>
-      <label><input type="checkbox" value="theology" checked /> bible / gnosticism</label>
+      <div id="idx-head">
+        <div class="idx-title">Index of <a href="/" title="parent directory">/</a>map/</div>
+        <div class="idx-meta">
+          <span id="idx-size"></span>
+          <span id="idx-date"></span>
+          <a href="/" title="parent directory">../</a>
+        </div>
+      </div>
+
+      <div id="controls">
+        <input id="search" type="text" placeholder="find..." autocomplete="off" spellcheck="false" />
+        <button class="ctl" id="btn-fit" type="button">fit</button>
+        <button class="ctl on" id="btn-labels" type="button">labels</button>
+      </div>
+
+      <div id="filters" aria-label="filters">
+        <button class="flt" data-type="hub" type="button">core</button>
+        <button class="flt" data-type="thinker" type="button">thinkers</button>
+        <button class="flt" data-type="text" type="button">texts</button>
+        <button class="flt" data-type="system" type="button">math/logic</button>
+        <button class="flt" data-type="philosophy" type="button">philosophy</button>
+        <button class="flt" data-type="theology" type="button">bible/gnosticism</button>
+      </div>
     </div>
 
-    <aside id="panel">
-      <div class="panel-top">
-        <span class="meta" id="p-meta"></span>
-        <button id="close-panel">close</button>
+    <aside id="panel" aria-live="polite">
+      <div class="panel-bar">
+        <span id="p-meta"></span>
+        <button class="ctl" id="close-panel" type="button">[x]</button>
       </div>
       <h2 id="p-title"></h2>
       <p id="p-desc"></p>
-      <a class="resource" id="p-link" href="#" target="_blank" rel="noopener noreferrer">source ↗</a>
+      <a id="p-link" href="#" target="_blank" rel="noopener noreferrer"></a>
     </aside>
   </div>
 
@@ -220,7 +278,7 @@
         // core
         { id: "lm", label: "lower management", type: "hub", chapters: "all",
           desc: "treatise linking Hegelian dialectics, intuitionistic logic, category theory, and Homotopy Type Theory.",
-          url: "https://powercomponents.github.io" },
+          url: "/lower-management.pdf" },
 
         // thinkers
         { id: "hegel", label: "G.W.F. Hegel", type: "thinker", chapters: "epigraph, preface, ch. 1-4, afterword",
@@ -260,7 +318,7 @@
           desc: "proved that assuming the full axiom of choice in a topos forces the law of excluded middle.",
           url: "https://en.wikipedia.org/wiki/Diaconescu%27s_theorem" },
         { id: "wadler", label: "Philip Wadler", type: "thinker", chapters: "ch. 2",
-          desc: "cited on the 'propositions as types' correspondence uniting logic and computation.",
+          desc: "cited on the propositions-as-types correspondence uniting logic and computation.",
           url: "https://homepages.inf.ed.ac.uk/wadler/papers/propositions-as-types/propositions-as-types.pdf" },
         { id: "atiyah", label: "Michael Atiyah", type: "thinker", chapters: "preface, ch. 4",
           desc: "'Mathematics is the science of analogy', used to frame the abstraction-generalization game.",
@@ -461,7 +519,7 @@
         { source: "frege", target: "foundations_arith", label: "authored" },
         { source: "frege", target: "wittgenstein", label: "context principle" },
         { source: "wittgenstein", target: "tractatus", label: "authored" },
-        { source: "wittgenstein", target: "mltt", label: "context → Γ ⊢ p : A" },
+        { source: "wittgenstein", target: "mltt", label: "context -> Γ ⊢ p : A" },
         { source: "wittgenstein", target: "dialectic", label: "language-game" },
         { source: "wittgenstein", target: "path_ind", label: "linguistic supersession" },
         { source: "schopenhauer", target: "erinnerung", label: "reflective reasons" },
@@ -564,6 +622,51 @@
       ]
     };
 
+    // real size and last-modified timestamp (runs before cytoscape injects canvas nodes)
+    (function setIndexMeta() {
+      const sizeEl = document.getElementById("idx-size");
+      const dateEl = document.getElementById("idx-date");
+      const pad = n => String(n).padStart(2, "0");
+
+      const fmtDate = d => {
+        if (!d || isNaN(d.getTime())) return "----/--/-- --:--";
+        return (
+          d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) +
+          " " + pad(d.getHours()) + ":" + pad(d.getMinutes())
+        );
+      };
+
+      const fmtSize = bytes => {
+        if (!bytes || isNaN(bytes) || bytes <= 0) return "-";
+        if (bytes < 1024) return bytes + "B";
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1).replace(/\.0$/, "") + "K";
+        return (bytes / (1024 * 1024)).toFixed(1).replace(/\.0$/, "") + "M";
+      };
+
+      const render = (bytes, dateObj) => {
+        sizeEl.textContent = fmtSize(bytes);
+        dateEl.textContent = fmtDate(dateObj);
+      };
+
+      const fallbackBytes = new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML]).size;
+      const fallbackDate = new Date(document.lastModified);
+      render(fallbackBytes, fallbackDate);
+
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        fetch(window.location.href, { method: "HEAD", cache: "no-store" })
+          .then(res => {
+            const lm = res.headers.get("last-modified");
+            const cl = res.headers.get("content-length");
+            const parsedDate = lm ? new Date(lm) : null;
+            const parsedBytes = cl ? parseInt(cl, 10) : NaN;
+            const d = parsedDate && !isNaN(parsedDate.getTime()) ? parsedDate : fallbackDate;
+            const b = !isNaN(parsedBytes) && parsedBytes > 0 ? parsedBytes : fallbackBytes;
+            render(b, d);
+          })
+          .catch(() => {});
+      }
+    })();
+
     const elements = [
       ...GRAPH_DATA.nodes.map(n => ({ data: n })),
       ...GRAPH_DATA.edges.map((e, i) => ({ data: { id: "e" + i, ...e } }))
@@ -577,55 +680,56 @@
           selector: "node",
           style: {
             "label": "data(label)",
-            "font-family": "-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif",
-            "font-size": 9.5,
-            "color": "#1a1a1a",
+            "font-family": "ui-monospace, Menlo, Consolas, Courier New, monospace",
+            "font-size": 9,
+            "color": "#c8c8c8",
             "text-valign": "bottom",
             "text-margin-y": 4,
-            "text-background-color": "#ffffff",
-            "text-background-opacity": 0.9,
+            "text-background-color": "#000000",
+            "text-background-opacity": 0.88,
             "text-background-padding": "1px",
-            "background-color": "#ffffff",
-            "border-width": 1.1,
-            "border-color": "#222222",
-            "width": ele => Math.min(30, 10 + ele.degree() * 1.6),
-            "height": ele => Math.min(30, 10 + ele.degree() * 1.6)
+            "background-color": "#000000",
+            "border-width": 1,
+            "border-color": "#7a7a7a",
+            "width": ele => Math.min(28, 9 + ele.degree() * 1.5),
+            "height": ele => Math.min(28, 9 + ele.degree() * 1.5)
           }
         },
         {
           selector: 'node[type="hub"]',
           style: {
             "background-color": "#125230",
-            "border-color": "#125230",
-            "color": "#125230",
-            "font-weight": "bold",
-            "font-size": 11,
-            "width": 38,
-            "height": 38
+            "border-color": "#64a87e",
+            "border-width": 1.2,
+            "color": "#efefef",
+            "font-size": 10.5,
+            "width": 36,
+            "height": 36
           }
         },
         {
           selector: "node:selected",
           style: {
             "background-color": "#125230",
-            "border-color": "#125230"
+            "border-color": "#efefef",
+            "color": "#efefef"
           }
         },
         {
           selector: "edge",
           style: {
-            "width": 0.85,
-            "line-color": "#bcbcbc",
-            "target-arrow-color": "#bcbcbc",
+            "width": 0.75,
+            "line-color": "#2f2f2f",
+            "target-arrow-color": "#3f3f3f",
             "target-arrow-shape": "triangle",
-            "arrow-scale": 0.65,
+            "arrow-scale": 0.55,
             "curve-style": "bezier",
             "label": "data(label)",
-            "font-family": "-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif",
-            "font-size": 7,
-            "color": "#666666",
+            "font-family": "ui-monospace, Menlo, Consolas, Courier New, monospace",
+            "font-size": 6.5,
+            "color": "#5c5c5c",
             "text-rotation": "autorotate",
-            "text-background-color": "#ffffff",
+            "text-background-color": "#000000",
             "text-background-opacity": 0.9,
             "text-background-padding": "1px"
           }
@@ -636,44 +740,66 @@
         },
         {
           selector: ".dimmed",
-          style: { "opacity": 0.12 }
+          style: { "opacity": 0.1 }
         },
         {
           selector: "edge.highlighted",
           style: {
-            "line-color": "#125230",
-            "target-arrow-color": "#125230",
-            "width": 1.35,
-            "color": "#125230"
+            "label": "data(label)",
+            "line-color": "#4f946b",
+            "target-arrow-color": "#4f946b",
+            "width": 1.15,
+            "color": "#c8c8c8"
           }
         }
       ],
       layout: {
         name: "cose",
         animate: false,
-        nodeRepulsion: 520000,
-        nodeOverlap: 28,
-        idealEdgeLength: 120,
-        gravity: 0.45,
+        nodeRepulsion: 540000,
+        nodeOverlap: 30,
+        idealEdgeLength: 124,
+        gravity: 0.42,
         numIter: 1800,
-        padding: 45
+        padding: 55
       }
     });
 
     const panel = document.getElementById("panel");
     const searchInput = document.getElementById("search");
+    let activeNodeId = null;
 
     function clearHighlight() {
       cy.elements().removeClass("dimmed highlighted");
     }
 
+    function closePanel() {
+      activeNodeId = null;
+      clearHighlight();
+      if (panel.classList.contains("open")) {
+        panel.classList.remove("open");
+        cy.resize();
+      }
+    }
+
+    function formatUrl(url) {
+      return url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+    }
+
     function selectNode(node) {
       const d = node.data();
-      document.getElementById("p-meta").textContent = d.type + " · " + d.chapters;
+      activeNodeId = d.id;
+      document.getElementById("p-meta").textContent = d.type + " / " + d.chapters;
       document.getElementById("p-title").textContent = d.label;
       document.getElementById("p-desc").textContent = d.desc;
-      document.getElementById("p-link").href = d.url;
+
+      const linkEl = document.getElementById("p-link");
+      linkEl.href = d.url;
+      linkEl.textContent = "-> " + formatUrl(d.url);
+
+      const wasOpen = panel.classList.contains("open");
       panel.classList.add("open");
+      if (!wasOpen) cy.resize();
 
       clearHighlight();
       const hood = node.closedNeighborhood();
@@ -684,22 +810,16 @@
     cy.on("tap", "node", evt => selectNode(evt.target));
 
     cy.on("tap", evt => {
-      if (evt.target === cy) {
-        clearHighlight();
-        panel.classList.remove("open");
-      }
+      if (evt.target === cy) closePanel();
     });
 
-    document.getElementById("close-panel").onclick = () => {
-      clearHighlight();
-      panel.classList.remove("open");
-    };
+    document.getElementById("close-panel").onclick = closePanel;
 
-    document.getElementById("btn-fit").onclick = () => cy.fit(undefined, 45);
+    document.getElementById("btn-fit").onclick = () => cy.fit(undefined, 55);
 
     const btnLabels = document.getElementById("btn-labels");
     btnLabels.onclick = () => {
-      btnLabels.classList.toggle("active");
+      btnLabels.classList.toggle("on");
       cy.edges().toggleClass("hidden-label");
     };
 
@@ -708,7 +828,9 @@
       const q = searchInput.value.trim().toLowerCase();
       clearHighlight();
       if (!q) return;
-      const matches = cy.nodes().filter(n => n.data("label").toLowerCase().includes(q));
+      const matches = cy.nodes().filter(n =>
+        n.style("display") !== "none" && n.data("label").toLowerCase().includes(q)
+      );
       if (matches.length > 0) {
         const keep = matches.closedNeighborhood();
         cy.elements().not(keep).addClass("dimmed");
@@ -717,28 +839,46 @@
     });
 
     searchInput.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        searchInput.value = "";
+        closePanel();
+        searchInput.blur();
+        return;
+      }
       if (e.key !== "Enter") return;
       const q = searchInput.value.trim().toLowerCase();
       if (!q) return;
-      const match = cy.nodes().filter(n => n.data("label").toLowerCase().includes(q)).first();
+      const match = cy.nodes().filter(n =>
+        n.style("display") !== "none" && n.data("label").toLowerCase().includes(q)
+      ).first();
       if (match && match.length) {
-        cy.animate({ center: { eles: match }, zoom: 1.4 }, { duration: 250 });
+        cy.animate({ center: { eles: match }, zoom: 1.35 }, { duration: 220 });
         selectNode(match);
       }
     });
 
     // category filters
-    document.querySelectorAll("#filters input").forEach(cb => {
-      cb.addEventListener("change", () => {
-        clearHighlight();
-        const active = new Set(
-          [...document.querySelectorAll("#filters input:checked")].map(el => el.value)
-        );
+    const activeTypes = new Set(["hub", "thinker", "text", "system", "philosophy", "theology"]);
+    document.querySelectorAll("#filters .flt").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const t = btn.dataset.type;
+        if (activeTypes.has(t)) {
+          activeTypes.delete(t);
+          btn.classList.add("off");
+        } else {
+          activeTypes.add(t);
+          btn.classList.remove("off");
+        }
         cy.nodes().forEach(n => {
-          n.style("display", active.has(n.data("type")) ? "element" : "none");
+          n.style("display", activeTypes.has(n.data("type")) ? "element" : "none");
         });
+        if (activeNodeId && !activeTypes.has(cy.getElementById(activeNodeId).data("type"))) {
+          closePanel();
+        }
       });
     });
+
+    window.addEventListener("resize", () => cy.resize());
   </script>
 </body>
 </html>
