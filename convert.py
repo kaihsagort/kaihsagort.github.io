@@ -1,4 +1,4 @@
-import os, re
+import os, re, html
 import xml.etree.ElementTree as ET
 
 tree = ET.parse("feed.atom")
@@ -6,6 +6,26 @@ root = tree.getroot()
 
 os.makedirs("posts", exist_ok=True)
 count = 0
+
+def clean_blogger_content(text):
+    # 1. Unescape HTML entities (&amp;, &nbsp;, &lt;, &gt;) inside inline $...$ and display \[...\] / $$...$$ math
+    def fix_math(match):
+        s = html.unescape(match.group(0))
+        return s.replace("\xa0", " ")
+
+    text = re.sub(r"\\\[[\s\S]*?\\\]", fix_math, text)
+    text = re.sub(r"\$\$[\s\S]*?\$\$", fix_math, text)
+    text = re.sub(r"\$[^$\n]+\$", fix_math, text)
+
+    # 2. Convert \[ ... \] to $$ ... $$ so Quarto never strips the backslashes into [ ... ]
+    text = re.sub(r"\\\[\s*", "\n$$\n", text)
+    text = re.sub(r"\s*\\\]", "\n$$\n", text)
+
+    # 3. Remove Blogger's white-on-white inline styles so links show up on light themes
+    text = re.sub(r'style="[^"]*color:\s*white;[^"]*"', "", text)
+    text = re.sub(r'style="[^"]*background-color:\s*white;[^"]*"', "", text)
+
+    return text
 
 for entry in root.findall("{*}entry"):
     b_type = entry.find("{*}type")
@@ -17,7 +37,9 @@ for entry in root.findall("{*}entry"):
 
     title = entry.find("{*}title").text or "Untitled"
     date = entry.find("{*}published").text[:10]
-    content = entry.find("{*}content").text or ""
+    raw_content = entry.find("{*}content").text or ""
+    content = clean_blogger_content(raw_content)
+
     tags = [
         c.attrib["term"]
         for c in entry.findall("{*}category")
