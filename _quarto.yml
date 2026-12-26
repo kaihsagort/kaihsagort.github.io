@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: _site
+  resources:
+    - lower-management.pdf
 
 website:
   title: "power components"
@@ -23,6 +25,6 @@ format:
       - text: |
           <div class="top-bar">
             <a href="/">power components</a>
-            <a href="/lower-management.qmd">lower management</a>
+            <a href="/lower-management.pdf">lower management</a>
           </div>
           <hr>
