@@ -487,6 +487,7 @@ The above is transcribed verbatim from the original handwritten sheets (save for
 <h3>Notes and clarifications:</h3>
 <ul>
   <li>In the composition axiom, $h : C \to D$ shows up in $h \circ (g \circ f) = (h \circ g) \circ f$ without being typed beforehand. Likewise, $R(p_2 \circ p_1) = R(p_2) \circ R(p_1)$ implicitly assumes composable arrows $p_1 : x \to x'$ and $p_2 : x' \to x''$ (and that $R$ is covariant).</li>
+  
   <li>In the long parenthetical about respect, I listed preserving composition, associativity, and identities; formally, preserving composition and identities suffices, since associativity is already in the target category $\mathbb{D}$.</li>
   <li>Saying "$R$ is not injective, nor surjective" leans on set-theoretic intuition just to get across that $R$ is not invertible. Categorically, the proper notions are <i>faithful</i>, <i>full</i>, and <i>essentially surjective</i> (and plenty of forgetful functors, such as $\mathbf{Grp} \to \mathbf{Set}$, are in fact faithful).</li>
   <li>Writing $\text{Hom}_{\mathbb{C}}(L(y), x)$ with a bijection $\Phi$ assumes our categories are locally small, and an adjunction properly requires $\Phi$ to be natural in both $x$ and $y$ (which does not enter until two pages later).</li>
