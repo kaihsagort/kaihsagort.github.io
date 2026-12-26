@@ -4,6 +4,7 @@ project:
   resources:
     - lower-management.pdf
     - robots.txt
+    - "map/*"
 
 website:
   title: "power components"
