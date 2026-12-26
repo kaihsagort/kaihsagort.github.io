@@ -91,6 +91,31 @@ body * {
   border-bottom: none;
 }
 
+#site-search-results .sr-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+#site-search-results .sr-row a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#site-search-results .sr-tag {
+  flex-shrink: 0;
+  color: #666666;
+  font-size: 11px;
+  user-select: none;
+}
+
+#site-search-results .sr-tag.sr-sf {
+  font-family: "Computer Modern Sans", "CMU Sans Serif", "Latin Modern Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif !important;
+  color: #999999;
+  letter-spacing: 0.02em;
+}
+
 #site-search-results .sr-snip {
   color: #888888;
   font-size: 12px;
