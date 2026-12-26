@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lower Management — Knowledge Graph</title>
+  <title>lower management / map</title>
   <script src="https://unpkg.com/cytoscape@3.29.2/dist/cytoscape.min.js"></script>
   <style>
     :root {
       --green: #125230;
       --bg: #ffffff;
-      --ink: #111111;
-      --muted: #666666;
-      --border: #d8d8d8;
+      --ink: #161616;
+      --muted: #6e6e6e;
+      --line: #d4d4d4;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -27,40 +27,62 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 16px;
-      border-bottom: 1px solid var(--ink);
+      gap: 12px;
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--line);
       background: var(--bg);
       z-index: 10;
     }
     header h1 {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-    header h1 span {
-      color: var(--green);
-      font-style: italic;
+      font-size: 14px;
       font-weight: 400;
-      margin-left: 8px;
-      font-size: 13px;
+      letter-spacing: 0.01em;
     }
-    .controls { display: flex; gap: 8px; align-items: center; }
+    header h1 a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    header h1 a:hover { color: var(--green); }
+    header h1 span {
+      color: var(--muted);
+      margin-left: 6px;
+      font-size: 12px;
+    }
+    .controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    #search {
+      font-family: Georgia, serif;
+      font-size: 12px;
+      padding: 3px 6px;
+      width: 145px;
+      color: var(--ink);
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line);
+      outline: none;
+    }
+    #search:focus { border-bottom-color: var(--green); }
+    #search::placeholder { color: #9a9a9a; }
     button {
       font-family: Georgia, serif;
       font-size: 12px;
-      padding: 5px 10px;
-      background: var(--bg);
-      color: var(--ink);
-      border: 1px solid var(--ink);
+      padding: 3px 8px;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--line);
       cursor: pointer;
     }
-    button:hover { background: var(--green); color: #fff; border-color: var(--green); }
-    button.active { background: var(--green); color: #fff; border-color: var(--green); }
+    button:hover { color: var(--ink); border-color: var(--ink); }
+    button.active { color: var(--green); border-color: var(--green); }
 
     #workspace {
       flex: 1;
       position: relative;
       display: flex;
+      min-height: 0;
     }
     #cy {
       flex: 1;
@@ -68,73 +90,104 @@
       background: var(--bg);
     }
 
-    /* Filter drawer */
     #filters {
       position: absolute;
-      bottom: 16px;
-      left: 16px;
-      background: rgba(255, 255, 255, 0.96);
-      border: 1px solid var(--ink);
-      padding: 10px 12px;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--line);
+      padding: 6px 10px;
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      max-width: 520px;
+      gap: 10px;
+      max-width: 540px;
       z-index: 9;
     }
     #filters label {
-      font-size: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-size: 11px;
+      color: var(--muted);
       display: flex;
       align-items: center;
       gap: 4px;
       cursor: pointer;
-      padding: 2px 6px;
-      border: 1px solid var(--border);
     }
+    #filters label:hover { color: var(--ink); }
     #filters input { accent-color: var(--green); }
 
-    /* Node info panel */
     #panel {
-      width: 320px;
-      border-left: 1px solid var(--ink);
-      padding: 18px;
+      width: 300px;
+      border-left: 1px solid var(--line);
+      padding: 16px;
       background: var(--bg);
       overflow-y: auto;
       display: none;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
     #panel.open { display: flex; }
-    #panel .badge {
-      display: inline-block;
+    .panel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    #panel .meta {
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
       font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #fff;
-      background: var(--green);
-      padding: 2px 6px;
+      color: var(--muted);
+    }
+    #panel h2 {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+    #panel p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #2a2a2a;
+    }
+    #panel a.resource {
+      margin-top: 4px;
+      display: inline-block;
+      font-size: 12px;
+      color: var(--green);
+      text-decoration: none;
+      border-bottom: 1px solid var(--green);
       align-self: flex-start;
     }
-    #panel h2 { font-size: 18px; line-height: 1.25; }
-    #panel .meta { font-size: 12px; color: var(--muted); }
-    #panel p { font-size: 14px; line-height: 1.5; }
-    #panel a.resource {
-      margin-top: 6px;
-      display: inline-block;
-      font-size: 13px;
-      color: var(--green);
-      text-decoration: underline;
-      font-weight: 700;
+    #panel a.resource:hover { opacity: 0.7; }
+    #close-panel {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-color: transparent;
     }
-    #close-panel { align-self: flex-end; font-size: 11px; padding: 3px 7px; }
+    #close-panel:hover { border-color: var(--line); }
+
+    @media (max-width: 720px) {
+      #search { width: 100px; }
+      #panel {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        max-height: 45vh;
+        border-left: none;
+        border-top: 1px solid var(--line);
+        z-index: 12;
+      }
+    }
   </style>
 </head>
 <body>
   <header>
-    <h1>lower management <span> interactive graph (v2)</span></h1>
+    <h1><a href="/">lower management</a> <span>/ map</span></h1>
     <div class="controls">
-      <button id="btn-fit">Fit View</button>
-      <button id="btn-labels" class="active">Edge Labels</button>
+      <input id="search" type="text" placeholder="find..." autocomplete="off" />
+      <button id="btn-fit">fit</button>
+      <button id="btn-labels" class="active">labels</button>
     </div>
   </header>
 
@@ -142,224 +195,237 @@
     <div id="cy"></div>
 
     <div id="filters">
-      <label><input type="checkbox" value="hub" checked /> Hub</label>
-      <label><input type="checkbox" value="thinker" checked /> Thinkers</label>
-      <label><input type="checkbox" value="text" checked /> Texts</label>
-      <label><input type="checkbox" value="system" checked /> Math / Logic</label>
-      <label><input type="checkbox" value="philosophy" checked /> Philosophy</label>
-      <label><input type="checkbox" value="theology" checked /> Bible / Gnosticism</label>
+      <label><input type="checkbox" value="hub" checked /> core</label>
+      <label><input type="checkbox" value="thinker" checked /> thinkers</label>
+      <label><input type="checkbox" value="text" checked /> texts</label>
+      <label><input type="checkbox" value="system" checked /> math / logic</label>
+      <label><input type="checkbox" value="philosophy" checked /> philosophy</label>
+      <label><input type="checkbox" value="theology" checked /> bible / gnosticism</label>
     </div>
 
     <aside id="panel">
-      <button id="close-panel">Close</button>
-      <span class="badge" id="p-type"></span>
+      <div class="panel-top">
+        <span class="meta" id="p-meta"></span>
+        <button id="close-panel">close</button>
+      </div>
       <h2 id="p-title"></h2>
-      <div class="meta" id="p-chapters"></div>
       <p id="p-desc"></p>
-      <a class="resource" id="p-link" href="#" target="_blank" rel="noopener noreferrer">Read Primary Resource →</a>
+      <a class="resource" id="p-link" href="#" target="_blank" rel="noopener noreferrer">source ↗</a>
     </aside>
   </div>
 
   <script>
     const GRAPH_DATA = {
       nodes: [
-        // --- CENTRAL HUB ---
-        { id: "lm", label: "Lower Management", type: "hub", chapters: "All Chapters",
-          desc: "A philosophical-mathematical treatise bridging Hegelian dialectics, intuitionistic logic, category theory, and Homotopy Type Theory.",
+        // core
+        { id: "lm", label: "lower management", type: "hub", chapters: "all",
+          desc: "treatise linking Hegelian dialectics, intuitionistic logic, category theory, and Homotopy Type Theory.",
           url: "https://powercomponents.github.io" },
 
-        // --- THINKERS ---
-        { id: "hegel", label: "G.W.F. Hegel", type: "thinker", chapters: "Epigraph, Preface, Ch. 1–4, Afterword",
-          desc: "Provides the dialectical engine of the treatise: Erinnerung, Aufhebung, the unhappy consciousness, and the critique of dead formalism.",
+        // thinkers
+        { id: "hegel", label: "G.W.F. Hegel", type: "thinker", chapters: "epigraph, preface, ch. 1-4, afterword",
+          desc: "source for Erinnerung, Aufhebung, unhappy consciousness, and the critique of dogmatism and dead formalism.",
           url: "https://plato.stanford.edu/entries/hegel/" },
-        { id: "lawvere", label: "F.W. Lawvere", type: "thinker", chapters: "Preface, Ch. 1, Afterword",
-          desc: "Formalized Hegelian dialectics and the unity of opposites using adjoint functors, toposes, and categorical logic.",
+        { id: "lawvere", label: "F.W. Lawvere", type: "thinker", chapters: "preface, ch. 1, afterword",
+          desc: "formalized Hegelian dialectics and the unity of opposites through adjoint functors and categorical logic.",
           url: "https://ncatlab.org/nlab/show/William+Lawvere" },
-        { id: "voevodsky", label: "Vladimir Voevodsky", type: "thinker", chapters: "Preface, Ch. 2, Ch. 4",
-          desc: "Introduced the Univalence Axiom and h-levels, organizing types as an infinite tower of paths and homotopies.",
+        { id: "voevodsky", label: "Vladimir Voevodsky", type: "thinker", chapters: "preface, ch. 2, ch. 4",
+          desc: "introduced univalence and h-levels, framing types as towers of paths and higher homotopies.",
           url: "https://www.math.ias.edu/vladimir/node/100" },
-        { id: "martin_lof", label: "Per Martin-Löf", type: "thinker", chapters: "Preface, Ch. 2",
-          desc: "Creator of intuitionistic dependent type theory (MLTT), unifying propositions, types, and contexts.",
+        { id: "martin_lof", label: "Per Martin-Löf", type: "thinker", chapters: "preface, ch. 2",
+          desc: "developed intuitionistic dependent type theory (MLTT), unifying propositions, types, and contexts.",
           url: "https://plato.stanford.edu/entries/type-theory-intuitionistic/" },
-        { id: "baudrillard", label: "Jean Baudrillard", type: "thinker", chapters: "Preface, Ch. 3",
-          desc: "His paradox of ethnology (in order for ethnology to live, its object must die) frames ZFC's mummification of living math.",
+        { id: "baudrillard", label: "Jean Baudrillard", type: "thinker", chapters: "preface, ch. 3",
+          desc: "his paradox of ethnology (for ethnology to live, its object must die) models how ZFC treats mathematical objects.",
           url: "https://plato.stanford.edu/entries/baudrillard/" },
-        { id: "deleuze", label: "Gilles Deleuze", type: "thinker", chapters: "Epigraph",
-          desc: "Opens the book with the idea of writing for readers who haven't been over-conditioned by dogma.",
+        { id: "deleuze", label: "Gilles Deleuze", type: "thinker", chapters: "epigraph",
+          desc: "epigraph on writing for readers not yet conditioned by institutional dogma.",
           url: "https://plato.stanford.edu/entries/deleuze/" },
-        { id: "wittgenstein", label: "Ludwig Wittgenstein", type: "thinker", chapters: "Ch. 2, Ch. 3",
-          desc: "Contributes the context principle, language-games, and linguistic supersession: meaning arises only inside a living context of use.",
+        { id: "wittgenstein", label: "Ludwig Wittgenstein", type: "thinker", chapters: "ch. 2, ch. 3",
+          desc: "context principle, language-games, and linguistic supersession: meaning lives in context and use.",
           url: "https://plato.stanford.edu/entries/wittgenstein/" },
-        { id: "frege", label: "Gottlob Frege", type: "thinker", chapters: "Ch. 2",
-          desc: "Context principle: never ask for the meaning of a word in isolation, only in the context of a proposition.",
+        { id: "frege", label: "Gottlob Frege", type: "thinker", chapters: "ch. 2",
+          desc: "context principle: never ask for the meaning of a word in isolation, only in the context of a proposition.",
           url: "https://plato.stanford.edu/entries/frege/" },
-        { id: "aristotle", label: "Aristotle", type: "thinker", chapters: "Ch. 1",
-          desc: "Established classical formal logic (LEM, non-contradiction) as the two-millennia status quo contrasted with intuitionism.",
+        { id: "aristotle", label: "Aristotle", type: "thinker", chapters: "ch. 1",
+          desc: "codified classical formal logic (LEM and non-contradiction), the baseline contrasted with intuitionism.",
           url: "https://plato.stanford.edu/entries/aristotle-logic/" },
-        { id: "kant", label: "Immanuel Kant", type: "thinker", chapters: "Preface, Ch. 2, Ch. 3",
-          desc: "Source of the Kingdom of Ends and the transcendental asymptote—approaching the limit only in principle, never reaching it.",
+        { id: "kant", label: "Immanuel Kant", type: "thinker", chapters: "preface, ch. 2, ch. 3",
+          desc: "referenced for the Kingdom of Ends and the asymptotic limit approached only in principle.",
           url: "https://plato.stanford.edu/entries/kant/" },
-        { id: "spinoza", label: "Baruch Spinoza", type: "thinker", chapters: "Preface, Ch. 4",
-          desc: "Critiqued for treating mere static knowledge as the end goal rather than eternally developing self-knowledge of Mathematics.",
+        { id: "spinoza", label: "Baruch Spinoza", type: "thinker", chapters: "preface, ch. 4",
+          desc: "critiqued for treating static knowledge as the end goal rather than self-realizing Knowledge of Mathematics.",
           url: "https://plato.stanford.edu/entries/spinoza/" },
-        { id: "diaconescu", label: "Radu Diaconescu", type: "thinker", chapters: "Ch. 1",
-          desc: "Proved that assuming the full Axiom of Choice in a topos forces the Law of Excluded Middle.",
+        { id: "diaconescu", label: "Radu Diaconescu", type: "thinker", chapters: "ch. 1",
+          desc: "proved that assuming the full axiom of choice in a topos forces the law of excluded middle.",
           url: "https://en.wikipedia.org/wiki/Diaconescu%27s_theorem" },
-        { id: "wadler", label: "Philip Wadler", type: "thinker", chapters: "Ch. 2",
-          desc: "Popularized the history and unity of the 'Propositions as Types' paradigm connecting logic and computation.",
+        { id: "wadler", label: "Philip Wadler", type: "thinker", chapters: "ch. 2",
+          desc: "cited on the 'propositions as types' correspondence uniting logic and computation.",
           url: "https://homepages.inf.ed.ac.uk/wadler/papers/propositions-as-types/propositions-as-types.pdf" },
-        { id: "atiyah", label: "Michael Atiyah", type: "thinker", chapters: "Preface, Ch. 4",
-          desc: "Quoted for 'Mathematics is the science of analogy,' anchoring the book's abstraction-generalization game.",
+        { id: "atiyah", label: "Michael Atiyah", type: "thinker", chapters: "preface, ch. 4",
+          desc: "'Mathematics is the science of analogy', used to frame the abstraction-generalization game.",
           url: "https://en.wikipedia.org/wiki/Michael_Atiyah" },
-        { id: "schopenhauer", label: "Arthur Schopenhauer", type: "thinker", chapters: "Ch. 2",
-          desc: "Invoked on reflective reasons—a reason only carries meaning when differentiable against another genuine choice.",
+        { id: "schopenhauer", label: "Arthur Schopenhauer", type: "thinker", chapters: "ch. 2",
+          desc: "invoked on reflective reasons: a reason only has meaning when differentiable against another choice.",
           url: "https://plato.stanford.edu/entries/schopenhauer/" },
-        { id: "gentzen", label: "Gerhard Gentzen", type: "thinker", chapters: "Ch. 2",
-          desc: "Creator of natural deduction, referenced when deriving the anti-dogmatic use of propositions.",
+        { id: "gentzen", label: "Gerhard Gentzen", type: "thinker", chapters: "ch. 2",
+          desc: "natural deduction, cited when deriving the anti-dogmatic use of propositions.",
           url: "https://plato.stanford.edu/entries/natural-deduction/" },
-        { id: "leibniz", label: "G.W. Leibniz", type: "thinker", chapters: "Ch. 2",
-          desc: "His identity of indiscernibles is equated with ZFC's extensionality for sets and input-output functions.",
+        { id: "leibniz", label: "G.W. Leibniz", type: "thinker", chapters: "ch. 2",
+          desc: "identity of indiscernibles, equated with ZFC's extensionality for sets and functions.",
           url: "https://plato.stanford.edu/entries/identity-indiscernible/" },
 
-        // --- TEXTS ---
-        { id: "phenom", label: "Phenomenology of Spirit", type: "text", chapters: "Epigraph, Preface, Ch. 2, Ch. 3, Afterword",
-          desc: "Hegel's 1807 work critiquing mere external magnitude and dogmatism; source of the epigraph and Erinnerung quotes.",
+        // texts
+        { id: "phenom", label: "Phenomenology of Spirit", type: "text", chapters: "epigraph, preface, ch. 2, ch. 3, afterword",
+          desc: "Hegel (1807): critiques external magnitude and dogmatism; source of the epigraph and Erinnerung passages.",
           url: "https://www.marxists.org/reference/archive/hegel/works/ph/index.htm" },
-        { id: "science_logic", label: "The Science of Logic", type: "text", chapters: "Ch. 4",
-          desc: "Hegel's logical ontology grounding how finite determinations ('mathematics') belong to the larger movement of Mathematics.",
+        { id: "science_logic", label: "The Science of Logic", type: "text", chapters: "ch. 4",
+          desc: "Hegel's account of finite determinations, used to relate 'mathematics' to 'Mathematics'.",
           url: "https://en.wikipedia.org/wiki/Science_of_Logic" },
-        { id: "hott_book", label: "HoTT Book (2013)", type: "text", chapters: "Ch. 2, Ch. 3",
-          desc: "Univalent Foundations Program textbook defining identity types, paths, homotopies, and path induction.",
+        { id: "hott_book", label: "HoTT Book", type: "text", chapters: "ch. 2, ch. 3",
+          desc: "Univalent Foundations Program (2013): identity types, paths, homotopies, refl, and path induction.",
           url: "https://homotopytypetheory.org/book/" },
-        { id: "simulacra", label: "Simulacra and Simulation", type: "text", chapters: "Ch. 3",
-          desc: "Baudrillard's analysis of preservation-as-mummification, applied here to classical ZFC set theory.",
+        { id: "simulacra", label: "Simulacra and Simulation", type: "text", chapters: "ch. 3",
+          desc: "Baudrillard on preservation as mummification, mapped onto classical ZFC set theory.",
           url: "https://en.wikipedia.org/wiki/Simulacra_and_Simulation" },
-        { id: "tractatus", label: "Tractatus Logico-Philosophicus", type: "text", chapters: "Ch. 2",
-          desc: "Early Wittgenstein's account of propositions, logical space, and the context principle.",
+        { id: "tractatus", label: "Tractatus Logico-Philosophicus", type: "text", chapters: "ch. 2",
+          desc: "Wittgenstein on propositions, sense, and the context principle.",
           url: "https://www.gutenberg.org/ebooks/5740" },
-        { id: "metaphysics", label: "Metaphysics (Aristotle)", type: "text", chapters: "Ch. 1",
-          desc: "Classical source for the foundational laws of traditional Western logic.",
+        { id: "metaphysics", label: "Metaphysics", type: "text", chapters: "ch. 1",
+          desc: "Aristotle's formulation of classical logical principles.",
           url: "https://classics.mit.edu/Aristotle/metaphysics.html" },
-        { id: "foundations_arith", label: "Foundations of Arithmetic", type: "text", chapters: "Ch. 2",
-          desc: "Frege's 1884 work introducing the context principle for meaning inside propositions.",
+        { id: "foundations_arith", label: "Foundations of Arithmetic", type: "text", chapters: "ch. 2",
+          desc: "Frege (1884), introducing the context principle.",
           url: "https://en.wikipedia.org/wiki/The_Foundations_of_Arithmetic" },
-        { id: "letter_critic", label: "Letter to a Harsh Critic", type: "text", chapters: "Epigraph",
-          desc: "Deleuze's epigraph celebrating readers unburdened by institutional gatekeeping.",
+        { id: "letter_critic", label: "Letter to a Harsh Critic", type: "text", chapters: "epigraph",
+          desc: "Deleuze's epigraph on reading without getting bogged down by gatekeeping.",
           url: "https://en.wikipedia.org/wiki/Negotiations_(book)" },
 
-        // --- MATH / LOGIC ---
-        { id: "zfc", label: "ZFC & Extensionality", type: "system", chapters: "Preface, Ch. 2, Ch. 3, Ch. 4",
-          desc: "Classical set theory equating sets by elements and functions by input-output tables—critiqued as Consequence over Intent.",
+        // math / logic
+        { id: "zfc", label: "ZFC & extensionality", type: "system", chapters: "preface, ch. 2, ch. 3, ch. 4",
+          desc: "classical set theory equating sets by elements and functions by tables; treated as Consequence over Intent.",
           url: "https://plato.stanford.edu/entries/set-theory/" },
-        { id: "lem", label: "LEM & DNE", type: "system", chapters: "Ch. 1, Ch. 2",
-          desc: "Law of Excluded Middle and Double Negation Elimination—dropped in intuitionistic logic so proof history is preserved.",
+        { id: "lem", label: "LEM & DNE", type: "system", chapters: "ch. 1, ch. 2",
+          desc: "law of excluded middle and double negation elimination; dropped in intuitionism so proof history is not erased.",
           url: "https://plato.stanford.edu/entries/logic-intuitionistic/" },
-        { id: "lnc", label: "Law of Non-Contradiction", type: "system", chapters: "Ch. 1",
-          desc: "¬(A ∧ ¬A). Retained in intuitionistic logic so the subsystem gears never strip their teeth (ex falso quodlibet).",
+        { id: "lnc", label: "law of non-contradiction", type: "system", chapters: "ch. 1",
+          desc: "¬(A ∧ ¬A). kept in intuitionistic logic so the subsystem gears do not strip their teeth (ex falso quodlibet).",
           url: "https://plato.stanford.edu/entries/aristotle-noncontradiction/" },
-        { id: "ac", label: "Axiom of Choice", type: "system", chapters: "Ch. 1, Ch. 2",
-          desc: "In Set or a topos, asserts every object is projective; unconstructive discretion that triggers LEM via Diaconescu.",
+        { id: "ac", label: "axiom of choice", type: "system", chapters: "ch. 1, ch. 2",
+          desc: "in Set or a topos, states every object is projective; unconstructive discretion that triggers LEM.",
           url: "https://plato.stanford.edu/entries/axiom-choice/" },
-        { id: "diaconescu_thm", label: "Diaconescu's Theorem", type: "system", chapters: "Ch. 1",
-          desc: "Proves full Axiom of Choice in a topos implies LEM—choice itself inherently implies discretion.",
+        { id: "diaconescu_thm", label: "Diaconescu's theorem", type: "system", chapters: "ch. 1",
+          desc: "full axiom of choice in a topos implies LEM: choice implies discretion.",
           url: "https://ncatlab.org/nlab/show/Diaconescu%27s+theorem" },
-        { id: "intuitionism", label: "Intuitionistic Logic", type: "system", chapters: "Ch. 1",
-          desc: "'No proof, no truth.' Retains A → ¬¬A without erasing the journey back to A.",
+        { id: "intuitionism", label: "intuitionistic logic", type: "system", chapters: "ch. 1",
+          desc: "'no proof, no truth.' keeps A → ¬¬A without collapsing the journey back to A.",
           url: "https://plato.stanford.edu/entries/logic-intuitionistic/" },
-        { id: "mltt", label: "MLTT", type: "system", chapters: "Preface, Ch. 2, Ch. 4",
-          desc: "Martin-Löf dependent type theory, where proofs are internal terms inhabiting proposition-types within contexts Γ ⊢ p : A.",
+        { id: "mltt", label: "MLTT", type: "system", chapters: "preface, ch. 2, ch. 4",
+          desc: "Martin-Löf dependent type theory, where proofs inhabit proposition-types inside contexts Γ ⊢ p : A.",
           url: "https://ncatlab.org/nlab/show/Martin-L%C3%B6f+dependent+type+theory" },
-        { id: "hott", label: "HoTT", type: "system", chapters: "Preface, Ch. 1, Ch. 3, Ch. 4",
-          desc: "Homotopy Type Theory: types are ∞-groupoids of points, paths, and higher homotopies; being-in-and-for-itself.",
+        { id: "equality", label: "judgmental vs. propositional equality", type: "system", chapters: "ch. 2",
+          desc: "meta-level definitional equality (a ≡ b : A) vs. internal identity types (p : a =_A b) carrying explicit witnesses.",
+          url: "https://ncatlab.org/nlab/show/equality" },
+        { id: "hott", label: "HoTT", type: "system", chapters: "preface, ch. 1, ch. 3, ch. 4",
+          desc: "Homotopy Type Theory: types as ∞-groupoids of points, paths, and higher homotopies; being-in-and-for-itself.",
           url: "https://ncatlab.org/nlab/show/homotopy+type+theory" },
-        { id: "univalence", label: "Univalence Axiom", type: "system", chapters: "Preface, Ch. 4",
-          desc: "(A ≃ B) ≃ (A = B). Identifies equivalent types while preserving the witness path of their equivalence.",
+        { id: "univalence", label: "univalence axiom", type: "system", chapters: "preface, ch. 4",
+          desc: "(A ≃ B) ≃ (A = B). identifies equivalent types while preserving the witness path between them.",
           url: "https://ncatlab.org/nlab/show/univalence+axiom" },
-        { id: "path_ind", label: "Path Induction", type: "system", chapters: "Ch. 3, Ch. 4",
-          desc: "Identity types are freely generated by reflexivity; philosophical counterpart to Hegelian Erinnerung.",
+        { id: "path_ind", label: "path induction", type: "system", chapters: "ch. 3, ch. 4",
+          desc: "identity types are freely generated by reflexivity (refl_x); formal counterpart to Erinnerung.",
           url: "https://ncatlab.org/nlab/show/identity+type" },
-        { id: "inf_groupoid", label: "∞-Groupoid & h-Levels", type: "system", chapters: "Preface, Ch. 2, Ch. 4",
-          desc: "The living space of paths and higher homotopies; classical sets (0-types) and mere propositions (-1-types) are truncations of it.",
+        { id: "inf_groupoid", label: "∞-groupoids & h-levels", type: "system", chapters: "preface, ch. 2, ch. 4",
+          desc: "living space of paths and homotopies; classical sets (0-types) and mere propositions (-1-types) are truncations.",
           url: "https://ncatlab.org/nlab/show/infinity-groupoid" },
-        { id: "adjoints", label: "Adjoint Functors", type: "system", chapters: "Ch. 1",
-          desc: "Formal snapshot of the unity of opposites and the Hegelian rational/real motto.",
+        { id: "adjoints", label: "adjoint functors", type: "system", chapters: "ch. 1",
+          desc: "categorical snapshot of the unity of opposites and Hegel's rational/real motto.",
           url: "https://ncatlab.org/nlab/show/adjoint+functor" },
-        { id: "yoneda", label: "Yoneda Lemma", type: "system", chapters: "Ch. 1",
-          desc: "An object is defined by its interactions with all other objects—the categorical slogan of Hegelian relationality.",
+        { id: "yoneda", label: "Yoneda lemma", type: "system", chapters: "ch. 1",
+          desc: "an object is determined by its interactions with all other objects; Hegelian relationality in category theory.",
           url: "https://ncatlab.org/nlab/show/Yoneda+lemma" },
-        { id: "sheaves", label: "Presheaves, Sheaves & Cohomology", type: "system", chapters: "Ch. 1, Afterword",
-          desc: "Contravariance of the gear system and the demand that local truths cohere globally without cohomological obstruction.",
+        { id: "sheaves", label: "presheaves, sheaves & cohomology", type: "system", chapters: "ch. 1, afterword",
+          desc: "contravariance of the gear system and the requirement that local truths cohere globally without obstruction.",
           url: "https://ncatlab.org/nlab/show/sheaf" },
-        { id: "chl", label: "Curry-Howard-Lambek", type: "system", chapters: "Preface, Ch. 2",
-          desc: "Computational trinitarianism uniting category theory, type theory, and intuitionistic logic.",
+        { id: "chl", label: "Curry-Howard-Lambek", type: "system", chapters: "preface, ch. 2",
+          desc: "computational trinitarianism linking category theory, type theory, and intuitionistic logic.",
           url: "https://ncatlab.org/nlab/show/computational+trinitarianism" },
-        { id: "topos", label: "Category Theory & Topos", type: "system", chapters: "Ch. 1, Ch. 2, Ch. 4",
-          desc: "A category is a game of Forces; locally Cartesian closed categories model dependent types and Fürsichsein.",
+        { id: "topos", label: "category theory & topos", type: "system", chapters: "ch. 1, ch. 2, ch. 4",
+          desc: "a category is a game of Forces; locally Cartesian closed categories model dependent types and Fürsichsein.",
           url: "https://ncatlab.org/nlab/show/topos" },
 
-        // --- PHILOSOPHY ---
-        { id: "intent", label: "Intent", type: "philosophy", chapters: "Preface, Ch. 1–4",
-          desc: "The worldbuilder: proof, construction, and living process, prioritized over mere finished Consequence.",
+        // philosophy
+        { id: "intent", label: "Intent", type: "philosophy", chapters: "preface, ch. 1-4",
+          desc: "the worldbuilder: proof, construction, and living process, placed over bare finished Consequence.",
           url: "https://en.wikipedia.org/wiki/Intension" },
-        { id: "consequence", label: "Consequence", type: "philosophy", chapters: "Preface, Ch. 1, Ch. 2, Ch. 4",
-          desc: "The bare finished result stripped of how it was arrived at (analogized to extensionality and works over faith).",
+        { id: "consequence", label: "Consequence", type: "philosophy", chapters: "preface, ch. 1, ch. 2, ch. 4",
+          desc: "bare result cut off from how it was reached (analogized to extensionality and works over faith).",
           url: "https://en.wikipedia.org/wiki/Extension_(semantics)" },
-        { id: "erinnerung", label: "Erinnerung", type: "philosophy", chapters: "Ch. 1–4",
-          desc: "Hegelian inwardizing recollection that preserves prior stages instead of erasing them.",
+        { id: "erinnerung", label: "Erinnerung", type: "philosophy", chapters: "ch. 1-4",
+          desc: "inwardizing recollection that preserves prior stages instead of wiping them away.",
           url: "https://en.wikipedia.org/wiki/Recollection_(Hegel)" },
-        { id: "aufhebung", label: "Aufhebung (Sublation)", type: "philosophy", chapters: "Preface, Ch. 2, Ch. 4",
-          desc: "Simultaneously canceling, preserving, and lifting to a higher level; 'Computation is Aufhebung.'",
+        { id: "aufhebung", label: "Aufhebung", type: "philosophy", chapters: "preface, ch. 2, ch. 4",
+          desc: "sublation: canceling, preserving, and lifting. 'Computation is Aufhebung.'",
           url: "https://en.wikipedia.org/wiki/Aufheben" },
-        { id: "dogmatism", label: "Dogmatism", type: "philosophy", chapters: "Preface, Ch. 1–3, Afterword",
-          desc: "Asserting fixed results without dialectic; mistaking the corpse for living truth.",
+        { id: "dogmatism", label: "dogmatism", type: "philosophy", chapters: "preface, ch. 1-3, afterword",
+          desc: "positing finished results without dialectic; mistaking the corpse for living truth.",
           url: "https://en.wikipedia.org/wiki/Dogma" },
-        { id: "dialectic", label: "Dialectic & Nuance", type: "philosophy", chapters: "Preface, Ch. 1, Ch. 3, Afterword",
-          desc: "Genuine speculative inquiry that holds nuance open, opposed to both dogmatic refusal and mere external debating.",
+        { id: "dialectic", label: "dialectic & nuance", type: "philosophy", chapters: "preface, ch. 1, ch. 3, afterword",
+          desc: "speculative inquiry that keeps nuance open, against both dogmatic refusal and mere external debating.",
           url: "https://plato.stanford.edu/entries/hegel-dialectics/" },
-        { id: "unhappy", label: "Unhappy Consciousness", type: "philosophy", chapters: "Preface, Ch. 3",
-          desc: "The divided state in which dogmatism and self-undermining comfortably reside.",
+        { id: "unhappy", label: "unhappy consciousness", type: "philosophy", chapters: "preface, ch. 3",
+          desc: "the divided state in which dogmatism and self-undermining comfortably sit.",
           url: "https://en.wikipedia.org/wiki/Phenomenology_of_Spirit" },
-        { id: "triad", label: "Ansich / Fürsich / Anundfürsich", type: "philosophy", chapters: "Ch. 4",
-          desc: "The book's core mapping: ZFC ↔ Ansichsein, Category Theory ↔ Fürsichsein, HoTT ↔ Anundfürsichsein.",
+        { id: "triad", label: "Ansich / Fürsich / Anundfürsich", type: "philosophy", chapters: "ch. 4",
+          desc: "ZFC ↔ Ansichsein, category theory ↔ Fürsichsein, HoTT ↔ Anundfürsichsein.",
           url: "https://en.wikipedia.org/wiki/Being_in_itself" },
-        { id: "beauty", label: "Beauty & Mathematics", type: "philosophy", chapters: "Preface, Ch. 4",
-          desc: "Distinguishes 'mathematics' (Spirit) from 'Mathematics' (self-realizing Absolute Spirit) where form, intent, and consequence cohere.",
+        { id: "beauty", label: "Beauty & Mathematics", type: "philosophy", chapters: "preface, ch. 4",
+          desc: "'mathematics' (Spirit) vs. 'Mathematics' (self-realizing Absolute Spirit) where form, Intent, and Consequence cohere.",
           url: "https://en.wikipedia.org/wiki/Mathematical_beauty" },
-        { id: "deaths", label: "Natural vs. Unnatural Death", type: "philosophy", chapters: "Ch. 3",
-          desc: "Unnatural death is ZFC's dogmatic colimit to Fire; natural death is the limit returning determinations without erasing history.",
+        { id: "deaths", label: "natural vs. unnatural death", type: "philosophy", chapters: "ch. 3",
+          desc: "unnatural death is ZFC's colimit to Fire; natural death is the limit returning determinations with history intact.",
           url: "https://ncatlab.org/nlab/show/limit" },
-        { id: "asymptote", label: "Kantian Asymptote", type: "philosophy", chapters: "Preface, Ch. 2, Ch. 3",
-          desc: "The Sisyphean limit approached only in principle, completed and transcended by Hegelian dialectic and HoTT.",
+        { id: "asymptote", label: "Kantian asymptote", type: "philosophy", chapters: "preface, ch. 2, ch. 3",
+          desc: "limit approached only in principle, completed and surpassed by Hegelian dialectic and HoTT.",
           url: "https://plato.stanford.edu/entries/kant-transcendental-idealism/" },
+        { id: "algorithm", label: "algorithm & anti-thought", type: "philosophy", chapters: "preface, afterword",
+          desc: "accelerates dogmatism, emotional compliance, and the desire to skip 'becoming right' for 'being right'.",
+          url: "https://en.wikipedia.org/wiki/Overton_window" },
+        { id: "ai_math", label: "AI & theorem proving", type: "philosophy", chapters: "ch. 3",
+          desc: "anxiety around AI in math confuses human understanding (the abstraction-generalization game) with mere theorem proving.",
+          url: "https://en.wikipedia.org/wiki/Automated_theorem_proving" },
 
-        // --- BIBLE & GNOSTICISM ---
-        { id: "bible", label: "The Bible (KJV)", type: "theology", chapters: "Preface, Ch. 1, Ch. 2, Afterword",
-          desc: "Source of key structural analogies: Matthew 6, John 15, 1 Cor. 15, Ephesians 4, and the strait gate.",
+        // bible / gnosticism
+        { id: "bible", label: "Bible (KJV)", type: "theology", chapters: "preface, ch. 1, ch. 2, afterword",
+          desc: "structural analogies across Matt. 6, John 15, 1 Cor. 15, Eph. 4, and the strait gate.",
           url: "https://www.biblegateway.com/versions/King-James-Version-KJV-Bible/" },
-        { id: "vine", label: "Vine & Branches (John 15)", type: "theology", chapters: "Ch. 2",
-          desc: "Intent as the Vine and Consequence as the Branches—branches cannot bear fruit standalone.",
+        { id: "vine", label: "vine & branches (John 15)", type: "theology", chapters: "ch. 2",
+          desc: "Intent as the vine, Consequence as the branches; branches cannot bear fruit standalone.",
           url: "https://www.biblegateway.com/passage/?search=John+15%3A1-8&version=KJV" },
-        { id: "secret_alms", label: "Alms in Secret (Matt. 6)", type: "theology", chapters: "Preface",
-          desc: "'They have their reward': performing for visible Consequence exhausts the reward immediately, unlike inward Intent.",
+        { id: "secret_alms", label: "alms in secret (Matt. 6)", type: "theology", chapters: "preface",
+          desc: "'they have their reward': acting for visible Consequence exhausts the reward immediately.",
           url: "https://www.biblegateway.com/passage/?search=Matthew+6%3A1-6&version=KJV" },
-        { id: "strait_gate", label: "Strait Gate & New Man", type: "theology", chapters: "Ch. 2, Afterword",
-          desc: "Putting off the stubborn ego ('old man', Eph. 4) to strive through the narrow gate of genuine inquiry (Matt. 7).",
+        { id: "works_faith", label: "works vs. faith", type: "theology", chapters: "preface",
+          desc: "putting works over faith is treated as maximally analogous to putting Consequence over Intent.",
+          url: "https://en.wikipedia.org/wiki/Sola_fide" },
+        { id: "strait_gate", label: "strait gate & old/new man", type: "theology", chapters: "ch. 2, afterword",
+          desc: "putting off the stubborn ego (Eph. 4) to enter the narrow gate of genuine inquiry (Matt. 7).",
           url: "https://www.biblegateway.com/passage/?search=Matthew+7%3A13-14&version=KJV" },
-        { id: "gnosticism", label: "Gnosticism", type: "theology", chapters: "Ch. 1, Ch. 3",
-          desc: "Provides the cosmological contrast between the lower material trap (Yaldabaoth/extensionality) and the full source (Pleroma/Intent).",
+        { id: "gnosticism", label: "Gnosticism", type: "theology", chapters: "ch. 1, ch. 3",
+          desc: "contrast between the lower material trap (Yaldabaoth / extensionality) and the fullness of source (Pleroma / Intent).",
           url: "https://en.wikipedia.org/wiki/Gnosticism" },
-        { id: "pleroma", label: "Pleroma", type: "theology", chapters: "Ch. 1, Ch. 3",
-          desc: "The fullness of the divine source, contrasted with Yaldabaoth and linked to the intuitionistic continuum of truth.",
+        { id: "pleroma", label: "Pleroma", type: "theology", chapters: "ch. 1, ch. 3",
+          desc: "fullness of the divine source, contrasted with Yaldabaoth and linked to the intuitionistic continuum of truth.",
           url: "https://en.wikipedia.org/wiki/Pleroma" },
-        { id: "yaldabaoth", label: "Yaldabaoth (Demiurge)", type: "theology", chapters: "Ch. 1",
-          desc: "The lower architect enforcing rigid boundary/consequence—opposed to the Pleroma in the Campaign of Intent.",
+        { id: "yaldabaoth", label: "Yaldabaoth", type: "theology", chapters: "ch. 1",
+          desc: "lower architect enforcing rigid consequence, opposed to the Pleroma in the Campaign of Intent.",
           url: "https://en.wikipedia.org/wiki/Yaldabaoth" },
-        { id: "monad", label: "The Monad", type: "theology", chapters: "Ch. 3",
-          desc: "In Gnosticism, the transcendent supreme source; linked in Ch. 3 to a natural limit descending without erasing history.",
+        { id: "monad", label: "Monad", type: "theology", chapters: "ch. 3",
+          desc: "transcendent supreme source, linked in ch. 3 to a natural limit descending without erasing history.",
           url: "https://en.wikipedia.org/wiki/Monad_(Gnosticism)" }
       ],
       edges: [
-        // Central Hub
+        // core
         { source: "lm", target: "hegel", label: "built on" },
         { source: "lm", target: "hott", label: "culminates in" },
         { source: "lm", target: "intent", label: "defends" },
@@ -369,13 +435,13 @@
         { source: "lm", target: "beauty", label: "redefines" },
         { source: "lm", target: "zfc", label: "critiques" },
         { source: "lm", target: "intuitionism", label: "adopts" },
-        { source: "lm", target: "topos", label: "uses" },
-        { source: "lm", target: "bible", label: "draws analogies from" },
-        { source: "lm", target: "gnosticism", label: "draws imagery from" },
+        { source: "lm", target: "bible", label: "analogies from" },
+        { source: "lm", target: "gnosticism", label: "imagery from" },
+        { source: "lm", target: "algorithm", label: "diagnoses" },
         { source: "letter_critic", target: "lm", label: "epigraph" },
         { source: "phenom", target: "lm", label: "epigraph" },
 
-        // Thinkers -> Texts & Ideas
+        // thinkers -> texts & ideas
         { source: "hegel", target: "phenom", label: "authored" },
         { source: "hegel", target: "science_logic", label: "authored" },
         { source: "hegel", target: "erinnerung", label: "developed" },
@@ -384,13 +450,13 @@
         { source: "hegel", target: "triad", label: "structured" },
         { source: "hegel", target: "dialectic", label: "championed" },
         { source: "aristotle", target: "metaphysics", label: "authored" },
-        { source: "aristotle", target: "lem", label: "founded classical logic" },
+        { source: "aristotle", target: "lem", label: "classical logic" },
         { source: "aristotle", target: "lnc", label: "formulated" },
         { source: "kant", target: "asymptote", label: "transcendental limit" },
         { source: "kant", target: "dialectic", label: "Kingdom of Ends" },
-        { source: "spinoza", target: "beauty", label: "mere knowledge critiqued" },
+        { source: "spinoza", target: "beauty", label: "static knowledge critiqued" },
         { source: "baudrillard", target: "simulacra", label: "authored" },
-        { source: "baudrillard", target: "deaths", label: "constant functor to Fire" },
+        { source: "baudrillard", target: "deaths", label: "functor to Fire" },
         { source: "deleuze", target: "letter_critic", label: "authored" },
         { source: "frege", target: "foundations_arith", label: "authored" },
         { source: "frege", target: "wittgenstein", label: "context principle" },
@@ -406,12 +472,12 @@
         { source: "lawvere", target: "topos", label: "categorical foundations" },
         { source: "lawvere", target: "sheaves", label: "local-to-global logic" },
         { source: "martin_lof", target: "mltt", label: "created" },
-        { source: "wadler", target: "chl", label: "Propositions as Types" },
+        { source: "wadler", target: "chl", label: "propositions as types" },
         { source: "voevodsky", target: "univalence", label: "formulated" },
-        { source: "voevodsky", target: "inf_groupoid", label: "h-levels & truncation" },
+        { source: "voevodsky", target: "inf_groupoid", label: "h-levels" },
         { source: "atiyah", target: "beauty", label: "science of analogy" },
 
-        // Math & Logic Network
+        // math / logic
         { source: "lem", target: "dogmatism", label: "enables" },
         { source: "lem", target: "zfc", label: "governs" },
         { source: "ac", target: "diaconescu_thm", label: "triggers" },
@@ -431,20 +497,23 @@
         { source: "topos", target: "sheaves", label: "category of" },
         { source: "topos", target: "triad", label: "Fürsichsein" },
         { source: "topos", target: "chl", label: "categorical leg" },
-        { source: "adjoints", target: "hegel", label: "formalizes rational/real" },
+        { source: "adjoints", target: "hegel", label: "rational / real" },
         { source: "adjoints", target: "dialectic", label: "unity of opposites" },
         { source: "yoneda", target: "hegel", label: "defined by relations" },
         { source: "yoneda", target: "sheaves", label: "presheaf embedding" },
         { source: "sheaves", target: "dialectic", label: "local truths cohere" },
         { source: "mltt", target: "chl", label: "instantiates" },
+        { source: "mltt", target: "equality", label: "twofold equality" },
         { source: "mltt", target: "hott", label: "extended by" },
         { source: "mltt", target: "intent", label: "formalizes" },
+        { source: "equality", target: "path_ind", label: "identity types" },
+        { source: "hott_book", target: "equality", label: "refl_a" },
         { source: "chl", target: "aufhebung", label: "computation is" },
         { source: "hott", target: "phenom", label: "sublates 1807 verdict" },
         { source: "hott", target: "univalence", label: "features" },
         { source: "hott", target: "inf_groupoid", label: "types as spaces" },
         { source: "hott", target: "triad", label: "Anundfürsichsein" },
-        { source: "hott", target: "asymptote", label: "transcends Kantian limit" },
+        { source: "hott", target: "asymptote", label: "surpasses limit" },
         { source: "hott_book", target: "hott", label: "canonical text" },
         { source: "hott_book", target: "path_ind", label: "defines" },
         { source: "hott_book", target: "inf_groupoid", label: "defines" },
@@ -454,7 +523,7 @@
         { source: "univalence", target: "beauty", label: "holds Mathematics together" },
         { source: "inf_groupoid", target: "beauty", label: "untruncated Mathematics" },
 
-        // Philosophy Network
+        // philosophy
         { source: "intent", target: "consequence", label: "prioritized over" },
         { source: "erinnerung", target: "intent", label: "preserves" },
         { source: "intent", target: "beauty", label: "sublated with Consequence" },
@@ -465,16 +534,23 @@
         { source: "phenom", target: "dogmatism", label: "critiques" },
         { source: "asymptote", target: "intent", label: "striving toward" },
         { source: "science_logic", target: "beauty", label: "finite determinations" },
+        { source: "algorithm", target: "dogmatism", label: "accelerates" },
+        { source: "algorithm", target: "dialectic", label: "erodes" },
+        { source: "ai_math", target: "beauty", label: "mistakes proving for math" },
+        { source: "ai_math", target: "deaths", label: "discussed with" },
 
-        // Bible & Gnosticism
+        // bible / gnosticism
         { source: "bible", target: "vine", label: "John 15" },
         { source: "bible", target: "secret_alms", label: "Matt. 6" },
         { source: "bible", target: "strait_gate", label: "Matt. 7 / Eph. 4" },
-        { source: "vine", target: "intent", label: "Vine = Intent" },
-        { source: "vine", target: "consequence", label: "Branches = Consequence" },
-        { source: "inf_groupoid", target: "vine", label: "abides in the Vine" },
+        { source: "bible", target: "works_faith", label: "analogy" },
+        { source: "vine", target: "intent", label: "vine = Intent" },
+        { source: "vine", target: "consequence", label: "branches = Consequence" },
+        { source: "inf_groupoid", target: "vine", label: "abides in the vine" },
         { source: "secret_alms", target: "consequence", label: "critiques visible reward" },
         { source: "secret_alms", target: "intent", label: "rewards secret intent" },
+        { source: "works_faith", target: "consequence", label: "works = Consequence" },
+        { source: "works_faith", target: "intent", label: "faith = Intent" },
         { source: "strait_gate", target: "dialectic", label: "putting off ego" },
         { source: "gnosticism", target: "pleroma", label: "concept" },
         { source: "gnosticism", target: "yaldabaoth", label: "concept" },
@@ -501,19 +577,19 @@
           selector: "node",
           style: {
             "label": "data(label)",
-            "font-family": "Georgia, serif",
-            "font-size": 10,
-            "color": "#111",
+            "font-family": "-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif",
+            "font-size": 9.5,
+            "color": "#1a1a1a",
             "text-valign": "bottom",
             "text-margin-y": 4,
-            "text-background-color": "#fff",
-            "text-background-opacity": 0.85,
+            "text-background-color": "#ffffff",
+            "text-background-opacity": 0.9,
             "text-background-padding": "1px",
-            "background-color": "#fff",
-            "border-width": 1.5,
-            "border-color": "#111",
-            "width": ele => Math.min(36, 13 + ele.degree() * 2.2),
-            "height": ele => Math.min(36, 13 + ele.degree() * 2.2)
+            "background-color": "#ffffff",
+            "border-width": 1.1,
+            "border-color": "#222222",
+            "width": ele => Math.min(30, 10 + ele.degree() * 1.6),
+            "height": ele => Math.min(30, 10 + ele.degree() * 1.6)
           }
         },
         {
@@ -523,42 +599,33 @@
             "border-color": "#125230",
             "color": "#125230",
             "font-weight": "bold",
-            "font-size": 13,
-            "width": 44,
-            "height": 44
+            "font-size": 11,
+            "width": 38,
+            "height": 38
           }
         },
         {
-          selector: 'node[type="theology"]',
-          style: { "border-color": "#125230", "border-width": 2 }
-        },
-        {
-          selector: 'node[type="system"]',
-          style: { "shape": "diamond" }
-        },
-        {
-          selector: 'node[type="text"]',
-          style: { "shape": "round-rectangle" }
-        },
-        {
           selector: "node:selected",
-          style: { "background-color": "#125230", "border-color": "#125230" }
+          style: {
+            "background-color": "#125230",
+            "border-color": "#125230"
+          }
         },
         {
           selector: "edge",
           style: {
-            "width": 1,
-            "line-color": "#999",
-            "target-arrow-color": "#999",
+            "width": 0.85,
+            "line-color": "#bcbcbc",
+            "target-arrow-color": "#bcbcbc",
             "target-arrow-shape": "triangle",
-            "arrow-scale": 0.75,
+            "arrow-scale": 0.65,
             "curve-style": "bezier",
             "label": "data(label)",
-            "font-family": "Georgia, serif",
-            "font-size": 7.5,
-            "color": "#444",
+            "font-family": "-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif",
+            "font-size": 7,
+            "color": "#666666",
             "text-rotation": "autorotate",
-            "text-background-color": "#fff",
+            "text-background-color": "#ffffff",
             "text-background-opacity": 0.9,
             "text-background-padding": "1px"
           }
@@ -569,14 +636,14 @@
         },
         {
           selector: ".dimmed",
-          style: { "opacity": 0.14 }
+          style: { "opacity": 0.12 }
         },
         {
           selector: "edge.highlighted",
           style: {
             "line-color": "#125230",
             "target-arrow-color": "#125230",
-            "width": 1.6,
+            "width": 1.35,
             "color": "#125230"
           }
         }
@@ -584,26 +651,26 @@
       layout: {
         name: "cose",
         animate: false,
-        nodeRepulsion: 140000,
-        idealEdgeLength: 88,
-        gravity: 1.6,
-        numIter: 1200,
-        padding: 35
+        nodeRepulsion: 520000,
+        nodeOverlap: 28,
+        idealEdgeLength: 120,
+        gravity: 0.45,
+        numIter: 1800,
+        padding: 45
       }
     });
 
-    // Side panel & neighborhood focus
     const panel = document.getElementById("panel");
+    const searchInput = document.getElementById("search");
+
     function clearHighlight() {
       cy.elements().removeClass("dimmed highlighted");
     }
 
-    cy.on("tap", "node", evt => {
-      const node = evt.target;
+    function selectNode(node) {
       const d = node.data();
-      document.getElementById("p-type").textContent = d.type;
+      document.getElementById("p-meta").textContent = d.type + " · " + d.chapters;
       document.getElementById("p-title").textContent = d.label;
-      document.getElementById("p-chapters").textContent = "Appears in: " + d.chapters;
       document.getElementById("p-desc").textContent = d.desc;
       document.getElementById("p-link").href = d.url;
       panel.classList.add("open");
@@ -612,7 +679,9 @@
       const hood = node.closedNeighborhood();
       cy.elements().not(hood).addClass("dimmed");
       hood.edges().addClass("highlighted");
-    });
+    }
+
+    cy.on("tap", "node", evt => selectNode(evt.target));
 
     cy.on("tap", evt => {
       if (evt.target === cy) {
@@ -626,15 +695,39 @@
       panel.classList.remove("open");
     };
 
-    // Controls
-    document.getElementById("btn-fit").onclick = () => cy.fit(undefined, 35);
+    document.getElementById("btn-fit").onclick = () => cy.fit(undefined, 45);
+
     const btnLabels = document.getElementById("btn-labels");
     btnLabels.onclick = () => {
       btnLabels.classList.toggle("active");
       cy.edges().toggleClass("hidden-label");
     };
 
-    // Category filters
+    // live find
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
+      clearHighlight();
+      if (!q) return;
+      const matches = cy.nodes().filter(n => n.data("label").toLowerCase().includes(q));
+      if (matches.length > 0) {
+        const keep = matches.closedNeighborhood();
+        cy.elements().not(keep).addClass("dimmed");
+        keep.edges().addClass("highlighted");
+      }
+    });
+
+    searchInput.addEventListener("keydown", e => {
+      if (e.key !== "Enter") return;
+      const q = searchInput.value.trim().toLowerCase();
+      if (!q) return;
+      const match = cy.nodes().filter(n => n.data("label").toLowerCase().includes(q)).first();
+      if (match && match.length) {
+        cy.animate({ center: { eles: match }, zoom: 1.4 }, { duration: 250 });
+        selectNode(match);
+      }
+    });
+
+    // category filters
     document.querySelectorAll("#filters input").forEach(cb => {
       cb.addEventListener("change", () => {
         clearHighlight();
