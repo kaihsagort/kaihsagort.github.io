@@ -2,14 +2,20 @@
 title: ""
 ---
 
-* `2026-12-25` — [On comparisons and analogies](posts/2026-12-25-on-comparisons-and-analogies/index.qmd)
-* `2026-12-25` — [Ansatz for Ray](posts/2026-12-25-ansatz-for-ray/index.qmd)
-* `2026-12-25` — [Adjoint functors](posts/2026-12-25-adjoint-functors/index.qmd)
-* `2026-12-25` — [On being right versus becoming right](posts/2026-12-25-on-being-right-versus-becoming-right/index.qmd)
-* `2026-12-25` — [Homology of trust and distrust](posts/2026-12-25-homology-of-trust-and-distrust/index.qmd)
-* `2026-11-30` — [Lower Management](posts/2026-11-30-lower-management/index.qmd)
-* `2026-09-13` — [On Sensationalism](posts/2026-09-13-on-sensationalism/index.qmd)
-* `2026-09-11` — [On AI and Ragebait Culture](posts/2026-09-11-on-ai-and-ragebait-culture/index.qmd)
-* `2026-09-11` — [Thoughts on Intent and Consequence](posts/2026-09-11-thoughts-on-intent-and-consequence/index.qmd)
-* `2026-09-10` — [Mathematics, Beauty, and the Absolute](posts/2026-09-10-mathematics-beauty-and-the-absolute/index.qmd)
-* `2025-08-23` — [hello, world](posts/2025-08-23-hello-world/index.qmd)
+```{=html}
+<h1 class="dir-header">Index of /powercomponents</h1>
+<pre class="dir-index">Name                                         Last modified    Size
+<hr><a href="lower-management.pdf">lower-management.pdf</a>                         2026-11-30       141K
+<a href="posts/2026-12-25-on-comparisons-and-analogies/">On comparisons and analogies</a>                 2026-12-25        16K
+<a href="posts/2026-12-25-on-being-right-versus-becoming-right/">On being right versus becoming right</a>         2026-12-25         6K
+<a href="posts/2026-12-25-homology-of-trust-and-distrust/">Homology of trust and distrust</a>               2026-12-25         5K
+<a href="posts/2026-12-25-ansatz-for-ray/">Ansatz for Ray</a>                               2026-12-25        22K
+<a href="posts/2026-12-25-adjoint-functors/">Adjoint functors</a>                             2026-12-25        21K
+<a href="posts/2026-11-30-lower-management/">Lower Management</a>                             2026-11-30         2K
+<a href="posts/2026-09-13-on-sensationalism/">On Sensationalism</a>                            2026-09-13         2K
+<a href="posts/2026-09-11-thoughts-on-intent-and-consequence/">Thoughts on Intent and Consequence</a>           2026-09-11         2K
+<a href="posts/2026-09-11-on-ai-and-ragebait-culture/">On AI and Ragebait Culture</a>                   2026-09-11         3K
+<a href="posts/2026-09-10-mathematics-beauty-and-the-absolute/">Mathematics, Beauty, and the Absolute</a>        2026-09-10        13K
+<a href="posts/2025-08-23-hello-world/">hello, world</a>                                 2025-08-23         1K
+<hr></pre>
+```
