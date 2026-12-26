@@ -8,22 +8,40 @@ os.makedirs("posts", exist_ok=True)
 count = 0
 
 def clean_blogger_content(text):
-    # 1. Unescape HTML entities (&amp;, &nbsp;, &lt;, &gt;) inside inline $...$ and display \[...\] / $$...$$ math
+    # 1. Strip centering <div> wrappers around display math so Quarto parses Markdown math
+    text = re.sub(
+        r'<div[^>]*>\s*(\\\[[\s\S]*?\\\]|\$\$[\s\S]*?\$\$)\s*</div>',
+        r'\n\n\1\n\n',
+        text,
+    )
+
+    # 2. Convert <p>...</p> to Markdown paragraphs so inline $...$ and $$...$$ parse cleanly
+    text = re.sub(r'<p(?:\s+style="text-align:\s*left;?")?\s*>', '\n\n', text)
+    text = re.sub(r'</p>', '\n\n', text)
+
+    # 3. Unescape double-encoded entities (&amp;amp;, &nbsp;, &lt;, &gt;) inside all math
     def fix_math(match):
-        s = html.unescape(match.group(0))
+        s = match.group(0)
+        for _ in range(3):
+            s = html.unescape(s)
         return s.replace("\xa0", " ")
 
     text = re.sub(r"\\\[[\s\S]*?\\\]", fix_math, text)
     text = re.sub(r"\$\$[\s\S]*?\$\$", fix_math, text)
     text = re.sub(r"\$[^$\n]+\$", fix_math, text)
 
-    # 2. Convert \[ ... \] to $$ ... $$ so Quarto never strips the backslashes into [ ... ]
-    text = re.sub(r"\\\[\s*", "\n$$\n", text)
-    text = re.sub(r"\s*\\\]", "\n$$\n", text)
+    # 4. Standardize \[ ... \] into clean $$ ... $$ blocks
+    def to_display_dollars(match):
+        inner = match.group(1).strip()
+        inner = re.sub(r"\n\s*\n", "\n", inner)
+        return f"\n\n$$\n{inner}\n$$\n\n"
 
-    # 3. Remove Blogger's white-on-white inline styles so links show up on light themes
-    text = re.sub(r'style="[^"]*color:\s*white;[^"]*"', "", text)
-    text = re.sub(r'style="[^"]*background-color:\s*white;[^"]*"', "", text)
+    text = re.sub(r"\\\[([\s\S]*?)\\\]", to_display_dollars, text)
+
+    # 5. Strip Blogger's white-on-white inline styles & empty style attributes
+    text = re.sub(r'\bbackground-color:\s*white\s*;?', '', text, flags=re.IGNORECASE)
+    text = re.sub(r'(?<![-\w])color:\s*white\s*;?', '', text, flags=re.IGNORECASE)
+    text = re.sub(r'style="\s*"', '', text)
 
     return text
 
