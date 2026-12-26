@@ -21,5 +21,8 @@ format:
           <meta name="robots" content="noindex, nofollow">
     include-before-body:
       - text: |
-          <p><a href="/">power components</a></p>
+          <div class="top-bar">
+            <a href="/">power components</a>
+            <a href="/lower-management.qmd">lower management</a>
+          </div>
           <hr>
