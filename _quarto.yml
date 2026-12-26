@@ -3,17 +3,11 @@ project:
   output-dir: _site
   resources:
     - lower-management.pdf
-
-project:
-  type: website
-  output-dir: _site
-  resources:
-    - lower-management.pdf
     - robots.txt
 
 website:
   title: "power components"
-  site-url: "https://kaihsagort.github.io"
+  site-url: "https://github.io"
   navbar: false
   search: false
 
