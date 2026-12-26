@@ -5,18 +5,22 @@ project:
 website:
   title: "power components"
   site-url: "https://github.io"
+  search: false
   navbar:
+    pinned: false
     right:
-      - text: "Blog"
+      - text: "index"
         href: index.qmd
-      - icon: github
-        href: https://github.com
 
 format:
   html:
-    theme: cosmo
+    theme:
+      - darkly
+      - oldschool.scss
     html-math-method: mathjax
     toc: true
+    toc-title: ""
+    anchor-sections: false
     include-in-header:
       - text: |
           <meta name="robots" content="noindex, nofollow">
