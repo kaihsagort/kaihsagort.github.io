@@ -181,3 +181,127 @@ mjx-container[display="true"] {
 span[style*="font-family"] {
   font-family: inherit !important;
 }
+
+/* Seamless comment section */
+.comments-section {
+  margin-top: 28px;
+}
+
+.comments-header {
+  font-family: monospace !important;
+  font-size: 13px;
+  color: #888888;
+  margin: 8px 0 10px 0;
+}
+
+.comments-list {
+  margin: 0 0 14px 0;
+}
+
+.comment-empty {
+  font-family: monospace !important;
+  font-size: 13px;
+  color: #666666;
+  padding: 4px 0;
+}
+
+.comment-item {
+  padding: 8px 0;
+  border-bottom: 1px solid #222222;
+}
+
+.comment-item:last-child {
+  border-bottom: none;
+}
+
+.comment-meta {
+  font-family: monospace !important;
+  font-size: 12px;
+  color: #666666;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.comment-author {
+  color: #aaaaaa;
+}
+
+.comment-body {
+  margin-top: 4px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.comments-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.comments-form input[type="text"],
+.comments-form textarea {
+  background: #000000;
+  color: #cccccc;
+  font-family: monospace !important;
+  font-size: 14px;
+  border: none;
+  border-bottom: 1px solid #555555;
+  outline: none;
+  padding: 4px 2px;
+  width: 100%;
+}
+
+.comments-form input[type="text"] {
+  max-width: 240px;
+}
+
+.comments-form textarea {
+  resize: vertical;
+  min-height: 44px;
+  line-height: 1.4;
+}
+
+.comments-form input[type="text"]:focus,
+.comments-form textarea:focus {
+  border-bottom-color: #cccccc;
+}
+
+.comments-form input[type="text"]::placeholder,
+.comments-form textarea::placeholder {
+  color: #666666;
+}
+
+.comments-actions {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.comments-actions button {
+  background: #000000;
+  color: #88aaff;
+  font-family: monospace !important;
+  font-size: 13px;
+  border: 1px solid #555555;
+  padding: 2px 10px;
+  cursor: default;
+}
+
+.comments-actions button:hover:not(:disabled) {
+  border-color: #cccccc;
+  color: #cccccc;
+}
+
+.comments-actions button:disabled {
+  color: #666666;
+  border-color: #333333;
+}
+
+.comment-status {
+  font-family: monospace !important;
+  font-size: 12px;
+  color: #888888;
+}
+

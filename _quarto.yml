@@ -1,6 +1,9 @@
 project:
   type: website
   output-dir: _site
+  render:
+    - "*"
+    - "!comments-api/"
   resources:
     - lower-management.pdf
     - robots.txt
@@ -316,6 +319,159 @@ format:
 
             document.addEventListener("click", function (e) {
               if (!e.target.closest(".top-search")) box.hidden = true;
+            });
+          })();
+          </script>
+          <section id="comments-section" class="comments-section" aria-label="comments">
+            <hr>
+            <div id="comments-header" class="comments-header">comments</div>
+            <div id="comments-list" class="comments-list">
+              <div class="comment-empty">loading...</div>
+            </div>
+            <form id="comments-form" class="comments-form" autocomplete="off">
+              <input id="comment-author" type="text" maxlength="60" placeholder="name (optional)" />
+              <textarea id="comment-body" maxlength="2000" rows="2" placeholder="write a comment..." required></textarea>
+              <input id="comment-website" type="text" name="website" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
+              <div class="comments-actions">
+                <button id="comment-submit" type="submit">post</button>
+                <span id="comment-status" class="comment-status" role="status" aria-live="polite"></span>
+              </div>
+            </form>
+          </section>
+          <script>
+          (function () {
+            var API = "https://power-components-comments-552282297442.us-east1.run.app";
+            var header = document.getElementById("comments-header");
+            var list = document.getElementById("comments-list");
+            var form = document.getElementById("comments-form");
+            var authorInput = document.getElementById("comment-author");
+            var bodyInput = document.getElementById("comment-body");
+            var trapInput = document.getElementById("comment-website");
+            var submitBtn = document.getElementById("comment-submit");
+            var statusEl = document.getElementById("comment-status");
+            if (!list || !form) return;
+
+            function normPage(p) {
+              p = (p || "/").split("?")[0].split("#")[0];
+              if (p.endsWith("/index.html")) p = p.slice(0, -10) || "/";
+              else if (p === "/index.html") p = "/";
+              if (p.length > 1 && !p.endsWith("/") && !/\.[a-z0-9]+$/i.test(p)) p += "/";
+              return p;
+            }
+
+            var page = normPage(window.location.pathname);
+
+            function fmtDate(iso) {
+              if (!iso) return "";
+              var d = new Date(iso);
+              if (isNaN(d.getTime())) return "";
+              var days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+              var wd = days[d.getUTCDay()];
+              var day = String(d.getUTCDate());
+              var m = String(d.getUTCMonth() + 1).padStart(2, "0");
+              var y = String(d.getUTCFullYear()).slice(-2);
+              var hh = String(d.getUTCHours()).padStart(2, "0");
+              var mm = String(d.getUTCMinutes()).padStart(2, "0");
+              return wd + ", " + day + "-" + m + "-" + y + " " + hh + ":" + mm + " GMT";
+            }
+
+            function renderComment(c) {
+              var item = document.createElement("div");
+              item.className = "comment-item";
+
+              var meta = document.createElement("div");
+              meta.className = "comment-meta";
+
+              var author = document.createElement("span");
+              author.className = "comment-author";
+              author.textContent = c.author || "anonymous";
+              meta.appendChild(author);
+
+              var date = document.createElement("span");
+              date.textContent = fmtDate(c.createdAt);
+              meta.appendChild(date);
+
+              var body = document.createElement("div");
+              body.className = "comment-body";
+              body.textContent = c.body || "";
+
+              item.appendChild(meta);
+              item.appendChild(body);
+              return item;
+            }
+
+            function renderAll(comments) {
+              list.textContent = "";
+              if (!comments || !comments.length) {
+                header.textContent = "comments";
+                var empty = document.createElement("div");
+                empty.className = "comment-empty";
+                empty.textContent = "no comments yet";
+                list.appendChild(empty);
+                return;
+              }
+              header.textContent = "comments (" + comments.length + ")";
+              for (var i = 0; i < comments.length; i++) {
+                list.appendChild(renderComment(comments[i]));
+              }
+            }
+
+            var currentComments = [];
+
+            fetch(API + "/api/comments?page=" + encodeURIComponent(page))
+              .then(function (r) {
+                if (!r.ok) throw new Error("load failed");
+                return r.json();
+              })
+              .then(function (data) {
+                currentComments = Array.isArray(data.comments) ? data.comments : [];
+                renderAll(currentComments);
+              })
+              .catch(function () {
+                list.textContent = "";
+                var err = document.createElement("div");
+                err.className = "comment-empty";
+                err.textContent = "could not load comments";
+                list.appendChild(err);
+              });
+
+            form.addEventListener("submit", function (e) {
+              e.preventDefault();
+              var body = bodyInput.value.trim();
+              if (!body) return;
+              submitBtn.disabled = true;
+              statusEl.textContent = "posting...";
+
+              fetch(API + "/api/comments", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  page: page,
+                  author: authorInput.value.trim(),
+                  body: body,
+                  website: trapInput ? trapInput.value : ""
+                })
+              })
+                .then(function (r) {
+                  return r.json().then(function (d) {
+                    if (!r.ok) throw new Error(d.error || "failed to post");
+                    return d;
+                  });
+                })
+                .then(function (data) {
+                  if (data && data.comment && data.comment.body) {
+                    currentComments.push(data.comment);
+                    renderAll(currentComments);
+                  }
+                  bodyInput.value = "";
+                  statusEl.textContent = "";
+                })
+                .catch(function (err) {
+                  statusEl.textContent = err.message || "error posting comment";
+                })
+                .finally(function () {
+                  submitBtn.disabled = false;
+                });
             });
           })();
           </script>

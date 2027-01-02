@@ -1,0 +1,43 @@
+{
+  "entities": {
+    "Comment": {
+      "title": "Comment",
+      "description": "A public comment posted on a page of the website.",
+      "type": "object",
+      "properties": {
+        "page": {
+          "type": "string",
+          "description": "Normalized page pathname (e.g. /posts/2026-12-25-adjoint-functors/).",
+          "maxLength": 300
+        },
+        "author": {
+          "type": "string",
+          "description": "Display name of the commenter (defaults to anonymous).",
+          "maxLength": 60
+        },
+        "body": {
+          "type": "string",
+          "description": "Comment text content.",
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp."
+        },
+        "createdAtIso": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "ISO-8601 timestamp string."
+        }
+      },
+      "required": ["page", "author", "body", "createdAt", "createdAtIso"]
+    }
+  },
+  "firestore": {
+    "/comments/{commentId}": {
+      "schema": "Comment",
+      "description": "Server-managed public comments collection (read/written exclusively via Cloud Run Admin SDK)."
+    }
+  }
+}
