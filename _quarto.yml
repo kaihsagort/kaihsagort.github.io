@@ -105,7 +105,7 @@ format:
                     .then(function (r) { return r.text(); })
                     .then(function (html) {
                       var doc = new DOMParser().parseFromString(html, "text/html");
-                      var links = doc.querySelectorAll("pre.dir-index a");
+                      var links = doc.querySelectorAll(".dir-index a");
                       var items = [];
                       var hasLm = false;
                       var hasMap = false;
@@ -323,14 +323,12 @@ format:
           })();
           </script>
           <section id="comments-section" class="comments-section" aria-label="comments">
-            <hr>
-            <div id="comments-header" class="comments-header">comments</div>
-            <div id="comments-list" class="comments-list">
-              <div class="comment-empty">loading...</div>
-            </div>
+            <hr id="comments-hr">
+            <div id="comments-header" class="comments-header">loading comments...</div>
+            <div id="comments-list" class="comments-list"></div>
             <form id="comments-form" class="comments-form" autocomplete="off">
               <input id="comment-author" type="text" maxlength="60" placeholder="name (optional)" />
-              <textarea id="comment-body" maxlength="2000" rows="2" placeholder="write a comment..." required></textarea>
+              <textarea id="comment-body" maxlength="2000" rows="1" placeholder="write a comment..." required></textarea>
               <input id="comment-website" type="text" name="website" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
               <div class="comments-actions">
                 <button id="comment-submit" type="submit">post</button>
@@ -341,6 +339,7 @@ format:
           <script>
           (function () {
             var API = "https://power-components-comments-552282297442.us-east1.run.app";
+            var hr = document.getElementById("comments-hr");
             var header = document.getElementById("comments-header");
             var list = document.getElementById("comments-list");
             var form = document.getElementById("comments-form");
@@ -350,6 +349,20 @@ format:
             var submitBtn = document.getElementById("comment-submit");
             var statusEl = document.getElementById("comment-status");
             if (!list || !form) return;
+
+            if (hr && document.querySelector(".dir-index")) {
+              hr.remove();
+            }
+
+            function autoResize() {
+              if (!bodyInput.value) {
+                bodyInput.style.height = "";
+                return;
+              }
+              bodyInput.style.height = "auto";
+              bodyInput.style.height = (bodyInput.scrollHeight + 1) + "px";
+            }
+            bodyInput.addEventListener("input", autoResize);
 
             function normPage(p) {
               p = (p || "/").split("?")[0].split("#")[0];
@@ -403,14 +416,10 @@ format:
             function renderAll(comments) {
               list.textContent = "";
               if (!comments || !comments.length) {
-                header.textContent = "comments";
-                var empty = document.createElement("div");
-                empty.className = "comment-empty";
-                empty.textContent = "no comments yet";
-                list.appendChild(empty);
+                header.textContent = "no comments yet";
                 return;
               }
-              header.textContent = "comments (" + comments.length + ")";
+              header.textContent = comments.length === 1 ? "1 comment" : comments.length + " comments";
               for (var i = 0; i < comments.length; i++) {
                 list.appendChild(renderComment(comments[i]));
               }
@@ -429,10 +438,7 @@ format:
               })
               .catch(function () {
                 list.textContent = "";
-                var err = document.createElement("div");
-                err.className = "comment-empty";
-                err.textContent = "could not load comments";
-                list.appendChild(err);
+                header.textContent = "could not load comments";
               });
 
             form.addEventListener("submit", function (e) {
@@ -464,6 +470,7 @@ format:
                     renderAll(currentComments);
                   }
                   bodyInput.value = "";
+                  autoResize();
                   statusEl.textContent = "";
                 })
                 .catch(function (err) {

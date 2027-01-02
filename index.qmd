@@ -4,18 +4,21 @@ title: ""
 
 ```{=html}
 <h1 class="dir-header">Index of /powercomponents</h1>
-<pre class="dir-index">Name                                         Last modified    Size
-<hr><a href="lower-management.pdf">lower-management.pdf</a>                         2026-11-30       141K
-<a href="posts/2026-12-25-on-comparisons-and-analogies/">On comparisons and analogies</a>                 2026-12-25        16K
-<a href="posts/2026-12-25-on-being-right-versus-becoming-right/">On being right versus becoming right</a>         2026-12-25         6K
-<a href="posts/2026-12-25-homology-of-trust-and-distrust/">Homology of trust and distrust</a>               2026-12-25         5K
-<a href="posts/2026-12-25-ansatz-for-ray/">Ansatz for Ray</a>                               2026-12-25        22K
-<a href="posts/2026-12-25-adjoint-functors/">Adjoint functors</a>                             2026-12-25        21K
-<a href="posts/2026-11-30-lower-management/">Lower Management</a>                             2026-11-30         2K
-<a href="posts/2026-09-13-on-sensationalism/">On Sensationalism</a>                            2026-09-13         2K
-<a href="posts/2026-09-11-thoughts-on-intent-and-consequence/">Thoughts on Intent and Consequence</a>           2026-09-11         2K
-<a href="posts/2026-09-11-on-ai-and-ragebait-culture/">On AI and Ragebait Culture</a>                   2026-09-11         3K
-<a href="posts/2026-09-10-mathematics-beauty-and-the-absolute/">Mathematics, Beauty, and the Absolute</a>        2026-09-10        13K
-<a href="posts/2025-08-23-hello-world/">hello, world</a>                                 2025-08-23         1K
-<hr></pre>
+<table class="dir-index">
+<thead><tr><th>Name</th><th>Last modified</th><th class="sz">Size</th></tr></thead>
+<tbody>
+<tr><td><a href="lower-management.pdf">lower-management.pdf</a></td><td>2026-11-30</td><td class="sz">141K</td></tr>
+<tr><td><a href="posts/2026-12-25-on-comparisons-and-analogies/">On comparisons and analogies</a></td><td>2026-12-25</td><td class="sz">16K</td></tr>
+<tr><td><a href="posts/2026-12-25-on-being-right-versus-becoming-right/">On being right versus becoming right</a></td><td>2026-12-25</td><td class="sz">6K</td></tr>
+<tr><td><a href="posts/2026-12-25-homology-of-trust-and-distrust/">Homology of trust and distrust</a></td><td>2026-12-25</td><td class="sz">5K</td></tr>
+<tr><td><a href="posts/2026-12-25-ansatz-for-ray/">Ansatz for Ray</a></td><td>2026-12-25</td><td class="sz">22K</td></tr>
+<tr><td><a href="posts/2026-12-25-adjoint-functors/">Adjoint functors</a></td><td>2026-12-25</td><td class="sz">21K</td></tr>
+<tr><td><a href="posts/2026-11-30-lower-management/">Lower Management</a></td><td>2026-11-30</td><td class="sz">2K</td></tr>
+<tr><td><a href="posts/2026-09-13-on-sensationalism/">On Sensationalism</a></td><td>2026-09-13</td><td class="sz">2K</td></tr>
+<tr><td><a href="posts/2026-09-11-thoughts-on-intent-and-consequence/">Thoughts on Intent and Consequence</a></td><td>2026-09-11</td><td class="sz">2K</td></tr>
+<tr><td><a href="posts/2026-09-11-on-ai-and-ragebait-culture/">On AI and Ragebait Culture</a></td><td>2026-09-11</td><td class="sz">3K</td></tr>
+<tr><td><a href="posts/2026-09-10-mathematics-beauty-and-the-absolute/">Mathematics, Beauty, and the Absolute</a></td><td>2026-09-10</td><td class="sz">13K</td></tr>
+<tr><td><a href="posts/2025-08-23-hello-world/">hello, world</a></td><td>2025-08-23</td><td class="sz">1K</td></tr>
+</tbody>
+</table>
 ```

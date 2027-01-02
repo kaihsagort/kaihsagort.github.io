@@ -29,7 +29,7 @@ jobs:
       - name: Auto-update index.qmd from posts/
         run: |
           python3 - << 'EOF'
-          import os, re
+          import html, os, re
 
           entries = []
           for folder in os.listdir("posts"):
@@ -52,21 +52,20 @@ jobs:
           lines.append('---\ntitle: ""\n---\n\n')
           lines.append('```{=html}\n')
           lines.append('<h1 class="dir-header">Index of /powercomponents</h1>\n')
-          lines.append('<pre class="dir-index">')
-          lines.append(f'{"Name":<44} {"Last modified":<14} {"Size":>6}\n')
-          lines.append('<hr>')
+          lines.append('<table class="dir-index">\n')
+          lines.append('<thead><tr><th>Name</th><th>Last modified</th><th class="sz">Size</th></tr></thead>\n')
+          lines.append('<tbody>\n')
 
           if os.path.isfile("lower-management.pdf"):
               pdf_kb = max(1, round(os.path.getsize("lower-management.pdf") / 1024))
-              lines.append(f'<a href="lower-management.pdf">lower-management.pdf</a>{"":<24} {"2026-11-30":<14} {f"{pdf_kb}K":>6}\n')
+              lines.append(f'<tr><td><a href="lower-management.pdf">lower-management.pdf</a></td><td>2026-11-30</td><td class="sz">{pdf_kb}K</td></tr>\n')
 
           for date, folder, title, href, size_str in entries:
-              display = title if len(title) <= 41 else title[:38] + "..."
-              pad = " " * max(1, 44 - len(display))
-              lines.append(f'<a href="{href}">{display}</a>{pad} {date:<14} {size_str:>6}\n')
+              safe_title = html.escape(title)
+              safe_date = html.escape(date)
+              lines.append(f'<tr><td><a href="{href}">{safe_title}</a></td><td>{safe_date}</td><td class="sz">{size_str}</td></tr>\n')
 
-          lines.append('<hr>')
-          lines.append('</pre>\n```\n')
+          lines.append('</tbody>\n</table>\n```\n')
 
           new_index = "".join(lines)
           old_index = open("index.qmd", "r", encoding="utf-8").read() if os.path.exists("index.qmd") else ""
@@ -89,6 +88,22 @@ jobs:
 
       - name: Render site
         run: quarto render
+
+      - name: Cache-bust style.css
+        run: |
+          python3 - << 'EOF'
+          import os, pathlib, re
+          sha = os.environ.get("GITHUB_SHA", "dev")[:8]
+          for p in pathlib.Path("_site").rglob("*.html"):
+              text = p.read_text(encoding="utf-8")
+              updated = re.sub(
+                  r'(href="(?:\.\./)*style\.css)(?:\?v=[^"]*)?(")',
+                  rf'\1?v={sha}\2',
+                  text,
+              )
+              if updated != text:
+                  p.write_text(updated, encoding="utf-8")
+          EOF
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
