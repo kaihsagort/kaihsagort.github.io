@@ -251,7 +251,7 @@ body:has(.dir-index) #comments-hr {
   font-family: Verdana, sans-serif !important;
   font-size: 13px;
   color: #888888;
-  margin: 8px 0 10px 0;
+  margin: 8px 0 8px 0;
 }
 
 .comments-list:empty {
@@ -343,6 +343,7 @@ body:has(.dir-index) #comments-hr {
   display: flex;
   align-items: baseline;
   gap: 12px;
+  margin-top: 2px;
 }
 
 .comments-actions button {
